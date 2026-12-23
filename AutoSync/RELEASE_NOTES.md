@@ -1,10 +1,19 @@
-# AutoSync v1.4.2
+# AutoSync v1.4.3
 
 Windows x64 portable release by [EVA0111](https://github.com/EVA0111).
 
-v1.4.2 makes Preview & Edit open much faster. It contains everything in v1.4.1 and v1.4, listed below.
+v1.4.3 adds a 16-bit option for the synced audio. It contains everything in v1.4.2, v1.4.1 and v1.4, listed below.
 
-### Faster Preview & Edit
+### 16-bit synced audio
+
+- **Smaller files.** The synced FLAC was always 24-bit, which made it larger than needed when the source is 16-bit or lossy. Choose 16 under **Synced audio bit depth** in the advanced audio settings (Settings → *Enable advanced audio settings*), or use `--bit-depth 16` on the command line. In a synthetic test, speed-corrected and lossy-style audio came out about 41% smaller; 16-bit audio that needs no change was already compact and stays the same size.
+- **Works everywhere:** single, batch and saved-plan jobs, and exports from Preview & Edit.
+- **No needless changes to the sound.** Untouched audio from a 16-bit source stays bit-identical; only samples that must be rounded are dithered.
+- **24-bit stays the default**, so existing setups behave as before.
+
+Thanks to [djpain](https://github.com/djpain) for the prototype.
+
+## Faster Preview & Edit (v1.4.2)
 
 - **Opens about 4 times faster.** The picture analysis behind Preview & Edit does the same work with far fewer calculations. Sync results are identical to v1.4.1.
 - **Hard pairs no longer stall.** On pairs where the pictures barely match (for example a low frame rate dub with replaced shots), picture matching could keep trying thousands of positions and appear to never open. It now keeps the most promising ones.
@@ -64,9 +73,9 @@ v1.4.1 replaced v1.4.0, which was withdrawn because of problems in Preview & Edi
 
 ## Installation
 
-1. Download **AutoSync-v1.4.2-Windows-Portable.zip**.
+1. Download **AutoSync-v1.4.3-Windows-Portable.zip**.
 2. Extract it into a writable location.
-3. Open **AutoSync.exe** inside the extracted **AutoSync-v1.4.2-Windows-Portable** folder.
+3. Open **AutoSync.exe** inside the extracted **AutoSync-v1.4.3-Windows-Portable** folder.
 
 New to AutoSync? Read the [wiki](https://github.com/EVA0111/AutoSync/blob/main/docs/Home.md).
 
@@ -74,4 +83,4 @@ Listen across flagged joins before distributing outputs. AutoSync never overwrit
 
 ## Source
 
-The source repository includes the portable Windows build scripts under `build/windows`. All application windows and package metadata display **v1.4.2**.
+The source repository includes the portable Windows build scripts under `build/windows`. All application windows and package metadata display **v1.4.3**.
