@@ -542,6 +542,7 @@ Ir para o número do quadro
 Ir para o início
 Ir para o instante
 Predefinição H.264
+Profundidade de bits do áudio sincronizado
 Conferi os pares de legendas e a escolha de faixas.
 Incluir tarefas de áudio
 Incluir tarefas de legenda

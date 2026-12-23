@@ -545,6 +545,7 @@
 "Go to start": "처음으로",
 "Go to timestamp": "시간으로 이동",
 "H.264 preset": "H.264 프리셋",
+"Synced audio bit depth": "동기화된 오디오의 비트 심도",
 "I checked the subtitle pairs and track choices.": "자막 쌍과 트랙 선택을 확인했습니다.",
 "Include audio jobs": "오디오 작업 포함",
 "Include subtitle jobs": "자막 작업 포함",

@@ -15,7 +15,7 @@ test('Preview & Edit auto-analyzes selected source/target and saves edits in an 
  fs.writeFileSync(source,'source file remains unchanged');
  fs.writeFileSync(target,'target file remains unchanged');
  const editorHandlers=new Map();
- const windows=[];
+ const windows=[],exportArgs=[];
  let filePickerCount=0,folderPickerCount=0;
  class FakeWindow extends EventEmitter {
   constructor(){
@@ -50,9 +50,10 @@ test('Preview & Edit auto-analyzes selected source/target and saves edits in an 
   if(name==='electron')return electron;
   if(name==='node:child_process'){
    const original=originalLoad.apply(this,arguments);
-   return {...original,spawn:()=>{
+   return {...original,spawn:(_bin,args)=>{
     const child=new EventEmitter();
     child.stdout=new PassThrough();child.stderr=new PassThrough();
+    if(args.includes('--render-plan')){exportArgs.push(args);process.nextTick(()=>child.emit('close',0));return child;}
     child.stdin={on:()=>{},end:raw=>{
      const request=JSON.parse(raw);
      assert.equal(request.task,'Single episode');
@@ -101,6 +102,11 @@ test('Preview & Edit auto-analyzes selected source/target and saves edits in an 
   const saveResult=await save(event,[{kind:'audio',target_start:0,target_end:2,source_start:.12,speed:1}]);
   assert.equal(saveResult,path.join(temp,'My Corrected Audio','plan.json'));
   assert.equal(JSON.parse(fs.readFileSync(saveResult,'utf8')).segments[0].source_start,.12);
+  // Export uses the bit depth last chosen in the main window (24 unless 16 was picked).
+  for(const [chosen,expected] of [[undefined,'24'],['16','16']]){
+   instance.setBitDepth(chosen);await editorHandlers.get('align-export')(event);
+   const args=exportArgs.at(-1);assert.equal(args[args.indexOf('--bit-depth')+1],expected);
+  }
   assert.equal(fs.readFileSync(source,'utf8'),'source file remains unchanged');
   assert.equal(fs.readFileSync(target,'utf8'),'target file remains unchanged');
   instance.close();

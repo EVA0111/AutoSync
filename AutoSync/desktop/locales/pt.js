@@ -545,6 +545,7 @@
 "Go to start": "Ir para o início",
 "Go to timestamp": "Ir para o instante",
 "H.264 preset": "Predefinição H.264",
+"Synced audio bit depth": "Profundidade de bits do áudio sincronizado",
 "I checked the subtitle pairs and track choices.": "Conferi os pares de legendas e a escolha de faixas.",
 "Include audio jobs": "Incluir tarefas de áudio",
 "Include subtitle jobs": "Incluir tarefas de legenda",

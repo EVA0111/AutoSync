@@ -330,7 +330,24 @@ def switch_gains(plan,pcm,audio,stream,ref,refstream,td,context=3.):
             gains[i]=float(np.clip(g,.1,10.))
     return gains
 
-def render(plan,out,reference_fallback,allow_uncertain_cuts=False):
+def write_pcm16(src,dest,chunk=1<<22):
+    """Convert raw f32 PCM to s16 with triangular dither.
+
+    Samples already on the 16-bit grid are copied exactly, so the untouched
+    parts of a 16-bit source stay bit-identical and digital silence stays
+    silent; only samples that must be rounded (fades, speed changes, gains,
+    lossy or higher-resolution sources) are dithered."""
+    rng=np.random.default_rng(0)
+    with open(src,'rb') as f,open(dest,'wb') as g:
+        while (x:=np.fromfile(f,np.float32,chunk)).size:
+            x*=32768
+            y=np.rint(x);inexact=np.flatnonzero(x!=y)
+            noise=rng.random(inexact.size,dtype=np.float32)-rng.random(inexact.size,dtype=np.float32)
+            y[inexact]=np.rint(x[inexact]+noise)
+            np.clip(y,-32768,32767).astype('<i2').tofile(g)
+
+def render(plan,out,reference_fallback,allow_uncertain_cuts=False,bit_depth=24):
+    if bit_depth not in (16,24):raise ValueError('Bit depth must be 16 or 24.')
     rewinds=source_rewinds(plan.get('segments',[]))
     if rewinds and not allow_uncertain_cuts:
         details=', '.join(
@@ -516,7 +533,11 @@ def render(plan,out,reference_fallback,allow_uncertain_cuts=False):
             say(f'Rendered {i+1}/{len(segs)} sections')
         finally:dest.close()
         temp=td/'synced.flac'
-        vc.run([vc.binary('ffmpeg'),'-v','error','-nostdin','-y','-f','f32le','-ar','48000','-ac',str(ch),'-i',str(joined),'-c:a','flac','-sample_fmt','s32',str(temp)])
+        pcm_format,sample_format='f32le','s32'   # FLAC stores s32 input as 24-bit
+        if bit_depth==16:
+            pcm16=td/'joined.s16';write_pcm16(joined,pcm16);joined=pcm16
+            pcm_format,sample_format='s16le','s16'
+        vc.run([vc.binary('ffmpeg'),'-v','error','-nostdin','-y','-f',pcm_format,'-ar','48000','-ac',str(ch),'-i',str(joined),'-c:a','flac','-sample_fmt',sample_format,str(temp)])
         actual=float(vc.probe(temp)['format']['duration'])
         if abs(actual-plan['duration'])>.002:raise RuntimeError('Export duration mismatch.')
         shutil.move(temp,output)
@@ -886,7 +907,7 @@ def _run_job(job,args):
         if rendered is not plan:
             from video_edits import map_anchors
             checks=map_anchors(anchors,rendered)
-        output=render(rendered,out,args.reference_fallback,args.allow_uncertain_cuts)
+        output=render(rendered,out,args.reference_fallback,args.allow_uncertain_cuts,args.bit_depth)
         if should_verify_export(method,ref,rendered):verify_export(output,ref,checks,out)
         if plan.get('censorship') and args.restored_subtitles:restored_subtitle_file(args.restored_subtitles,rendered,out)
         if rendered.get('video_edits'):
@@ -970,6 +991,7 @@ def main():
     p.add_argument('--source-crop',default='');p.add_argument('--target-crop',default='')
     p.add_argument('--scene-threshold',type=float,default=.15)
     p.add_argument('--audio-only',action='store_true');p.add_argument('--analyze-only',action='store_true')
+    p.add_argument('--bit-depth',type=int,choices=(16,24),default=24,help='Bit depth of the synced FLAC. 16 makes smaller files and suits 16-bit sources; samples that need rounding are dithered')
     p.add_argument('--timing',choices=['picture','audio'],default='picture',help='picture: map target pictures to source pictures (default when both videos are given); audio: legacy cross-soundtrack anchors')
     p.add_argument('--remove-unmatched-video',action='store_true',help='Remove target sections with no source audio and export edited video + FLAC')
     p.add_argument('--censored-dub',choices=('restore','cut','recreate'),help='Source is a censored or re-edited dub: report every scene it removed and either restore it with the original audio or cut it from the video (per scene in Preview & Edit); recreate also cuts them and rebuilds the dub freezes and repeats from the target pictures, so all dub audio is kept')
@@ -993,7 +1015,7 @@ def main():
             plan=remove_missing(plan)
             (path.parent/'edited_plan.json').write_text(json.dumps(plan,indent=2),encoding='utf-8')
         plan=censored_render_plan(plan,path.parent)
-        audio=render(plan,path.parent,args.reference_fallback,args.allow_uncertain_cuts)
+        audio=render(plan,path.parent,args.reference_fallback,args.allow_uncertain_cuts,args.bit_depth)
         if plan.get('censorship') and args.restored_subtitles:restored_subtitle_file(args.restored_subtitles,plan,path.parent)
         if plan.get('video_edits'):
             from video_edits import export_video

@@ -545,6 +545,7 @@
 "Go to start": "跳到开头",
 "Go to timestamp": "跳到时间点",
 "H.264 preset": "H.264 预设",
+"Synced audio bit depth": "同步后音频的位深度",
 "I checked the subtitle pairs and track choices.": "我已检查字幕配对和轨道选择。",
 "Include audio jobs": "包含音频任务",
 "Include subtitle jobs": "包含字幕任务",
