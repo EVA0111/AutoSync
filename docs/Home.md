@@ -1,65 +1,40 @@
-# AutoSync Wiki — v1.4.3
+# AutoSync wiki
 
-**AutoSync** is a Windows program that takes the audio from one version of a video and fits it to the picture of another version, even when the two releases are edited differently. It can also sync subtitles.
+AutoSync takes the audio from one release of a video and fits it to the picture of another, even when the two are edited differently. It runs on Windows 10 and 11, and you don't need to know any code.
 
-No coding is needed: download the Windows portable release, unzip it and run **AutoSync.exe**.
+**[Download the latest version](https://github.com/EVA0111/AutoSync/releases/latest)**, then follow **[Your first sync](Getting-Started.md)**.
 
-## Pages
+![The AutoSync main window](images/main-window.webp)
 
-| Page | Read it when |
+## Guides
+
+| Page | What it covers |
 | --- | --- |
-| **[Getting started](Getting-Started.md)** | You are new: download, add two videos, choose tracks, sync, find the result. |
-| **[Preview & Edit](Preview-and-Edit.md)** | You want to check a result, listen across joins and fix anything by hand. |
-| **[Censored and edited dubs](Censored-and-Edited-Dubs.md)** | Your source is an old dub that removed or re-cut scenes. |
-| **[How syncing works](How-Syncing-Works.md)** | You want to know what AutoSync does, how accurate it is and where it can go wrong. |
-| **[Troubleshooting](Troubleshooting.md)** | Something did not work. |
+| [Your first sync](Getting-Started.md) | From download to finished file |
+| [Preview & Edit](Preview-and-Edit.md) | Checking a result and fixing it by hand |
+| [Censored and edited dubs](Censored-and-Edited-Dubs.md) | Restoring or cutting the scenes a dub removed |
+| [Subtitles](Subtitles.md) | Syncing subtitles to another release |
+| [Settings and command line](Settings.md) | 16-bit audio, reports, folders, batch files |
+| [How syncing works](How-Syncing-Works.md) | The method, its accuracy and its limits |
+| [Troubleshooting](Troubleshooting.md) | Common problems and what to do |
 
-- [Download AutoSync v1.4.3](https://github.com/EVA0111/AutoSync/releases/tag/v1.4.3)
-- [Ask a question / report a problem](https://github.com/EVA0111/AutoSync/issues)
+## Three words to know
 
-## Source and target
-
-| Term | Meaning |
+| Word | Meaning |
 | --- | --- |
-| **Source** | The video with the **audio you want** (for example an old DVD with your language). |
-| **Target** | The video whose **picture you want to keep** (for example a newer Blu-ray). |
-| **Output** | A new synced audio file (FLAC), and in some modes an edited video. Your original files are never changed. |
+| **Source** | The video with the **audio** you want, such as an old DVD with your language |
+| **Target** | The video with the **picture** you want, such as a newer Blu-ray |
+| **Join** | A point where the synced audio jumps, because something was cut or added there |
 
-Keep your videos wherever you like; you do not need special folders.
+## Which output should I choose?
 
-## What's new in v1.4.3
+| Output | You get | Choose it when |
+| --- | --- | --- |
+| **Full target audio** | An audio file (FLAC) for the whole target | You're trying AutoSync for the first time, or you'll add the audio to the video yourself |
+| **Main episode only** | A video of the episode, and its FLAC | The openings and endings differ and you don't need them |
+| **Keep opening & ending** | The full target video, and its FLAC | You want the target's own opening and ending with your audio in between |
 
-- **16-bit audio option** for smaller files: *Synced audio bit depth* in the advanced audio settings (Settings → *Enable advanced audio settings*). 24-bit stays the default.
+## More
 
-## What's new in v1.4.2
-
-- **Preview & Edit opens about 4 times faster** and shows which step it is on; hard pairs no longer take minutes to open.
-
-## What's new in v1.4
-
-- **Smoother sound at joins.** Where the synced audio jumps, it now crossfades instead of dipping to silence for a moment.
-- **Tiny cuts found reliably**, and more stable speed detection, including single acts at another speed.
-- **More than twice as fast**, with identical results.
-- **Censored dubs:** a new *Recreate* option rebuilds the dub's own freezes and repeats from the original pictures. See [Censored and edited dubs](Censored-and-Edited-Dubs.md).
-- **Preview & Edit is a full video editor:** video tracks, a media pool with drag and drop, track locks and *Fill motion*. See [Preview & Edit](Preview-and-Edit.md).
-- **Preview & Edit fits smaller windows**, always shows the right pictures, and splits and trims at the playhead.
-- **10 more interface languages**, chosen from the top bar.
-- **AI-assisted sync is removed**: the picture engine does not need it. Subtitle AI is unchanged.
-
-## What came in v1.3.0
-
-- **Much more accurate.** AutoSync now matches the source audio to the target's *picture*. Earlier versions followed the target's own dub track, which is often 90–250 ms off its own picture. Checked on 8 real episode pairs in every mode: typical error 9–17 ms, 64 of 64 runs pass. See [How syncing works](How-Syncing-Works.md).
-- **Handles messy edits:** re-cut and reordered shots, added or removed scenes, frozen shots held longer, slow picture drift, different playback speeds.
-- **Censored or edited dubs:** restore or cut every scene a dub removed, scene by scene. See [Censored and edited dubs](Censored-and-Edited-Dubs.md).
-- **Redesigned Preview & Edit:** everything on one screen with a review list of every join. See [Preview & Edit](Preview-and-Edit.md).
-- **Cleaner main window:** your files on the left, the job settings on the right, one bar at the bottom that tells you the next step.
-
-## Which output mode?
-
-| Output | Use it when |
-| --- | --- |
-| **Full target audio** | Best first try. Syncs audio to the whole target; exports FLAC. |
-| **Main episode only** | The releases have different openings/endings and you want only the episode; exports video + FLAC. |
-| **Keep opening & ending** | Keep the target's own opening/ending audio and sync the episode in between. |
-
-**Always listen across flagged joins before using a result.** AutoSync marks anything it is unsure about.
+- [What's new](https://github.com/EVA0111/AutoSync/blob/main/AutoSync/RELEASE_NOTES.md)
+- [Ask a question or report a problem](https://github.com/EVA0111/AutoSync/issues)

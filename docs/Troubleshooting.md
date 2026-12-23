@@ -1,21 +1,57 @@
-# Troubleshooting (v1.4.3)
+# Troubleshooting
 
-| Problem | Try this |
-| --- | --- |
-| **Start selected jobs** is greyed out | Read the message in the bottom bar and click **Show me**. Usually a list is empty, the two lists have different numbers of files, or **Include audio jobs** is off. |
-| The Subtitles tab says syncing is turned off | Click **Turn on subtitle syncing**. |
-| The wrong language is in the result | Check the **track menu** on each file row (Source = the track you want). |
-| Episodes are paired wrongly | Check each row pair; use **Match episode numbers** or **Reorder rows**. |
-| I can't find the output | **Jobs** tab → **Open output**. A blank **Save to** folder means **AutoSync Outputs** beside the target video. |
-| I only got a FLAC, not a video | Full target audio exports FLAC. Mux it with the target video at 0 ms delay. |
-| A job says **Needs review** | Open it in [Preview & Edit](Preview-and-Edit.md), click **Flagged** and check each point. |
-| The disk fills up while syncing | **Settings → Folders → Temporary work folder (optional)**: choose a drive with more space. |
-| "Unverified backwards source-audio joins" | A join would repeat audio. Open [Preview & Edit](Preview-and-Edit.md), go to the point and fix the clip timing. |
-| "Source-only cut positions are unresolved" | The picture could not place a cut. Review it in Preview & Edit. |
-| The opening/ending is cut wrongly in *Main episode only* | Try **Keep opening & ending**, or set the boundaries by hand (Settings → *Enable advanced audio settings*). |
-| A target video won't play in Preview & Edit | Some formats (for example FFV1) can't play directly; AutoSync builds a preview copy in the background. Wait for it. |
-| Restored censored scenes are much quieter or louder | Loudness is matched automatically (limit ±20 dB). Check the gain in the job log; adjust the clip in Preview & Edit if needed. |
+## Starting a job
 
-Still stuck? [Open an issue](https://github.com/EVA0111/AutoSync/issues) with the job's **report.txt**.
+**Start selected jobs is greyed out.**
+Read the message in the bottom bar and click **Show me**. Usually a list is empty, or the two lists have different numbers of files.
+
+**The app says the engine isn't ready.**
+Open **Settings → Engine** and click **Check / set up engine**.
+
+**Episodes are paired wrongly.**
+Click **Match episode numbers**, or fix the order under **Reorder rows**.
+
+**The disk fills up.**
+Choose a drive with more space in **Settings → Folders → Temporary work folder**.
+
+## The result
+
+**I can't find the files.**
+Open the **Jobs** tab and click **Open output**. Unless you chose a folder, they're in **AutoSync Outputs** next to the target video.
+
+**I got an audio file but no video.**
+That's what **Full target audio** makes. [Add the audio to your video](Getting-Started.md#7-add-the-audio-to-your-video), or choose **Keep opening & ending** to get a video.
+
+**It's in the wrong language.**
+Check the track menu on the source row. The track you want isn't always track 1.
+
+**The job says Needs review.**
+The files were made, but AutoSync wants you to check some points. Open [Preview & Edit](Preview-and-Edit.md) and go through them.
+
+**The opening or ending is cut in the wrong place.**
+Try **Keep opening & ending**, or [set the boundaries yourself](Settings.md#setting-the-episode-boundaries-yourself).
+
+**A restored scene is too quiet or too loud.**
+Select the clip in Preview & Edit and change its **Gain**.
+
+**The files are too large.**
+Switch to [16-bit audio](Settings.md#smaller-files-with-16-bit-audio).
+
+## Error messages
+
+**"Unverified backwards source-audio joins"**
+A join would play some audio twice, so AutoSync stopped. Open the pair in Preview & Edit, go to that point and correct the clip's timing.
+
+**"Source-only cut positions are unresolved"**
+AutoSync knows something was cut but not exactly where. Find the point in Preview & Edit and place the join by ear.
+
+## In Preview & Edit
+
+**The video doesn't play at first.**
+Some formats can't be played directly. AutoSync makes a preview copy in the background, so give it a moment.
+
+## Still stuck?
+
+[Open an issue](https://github.com/EVA0111/AutoSync/issues). Say which AutoSync version you use and what you expected, and paste the activity log from the **Jobs** tab. If you can, turn on **Save reports and timing plans** in Settings, run the job again and attach its `report.txt`. The log and report include file names and folder paths, so remove anything private first.
 
 [← Wiki home](Home.md)

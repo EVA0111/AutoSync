@@ -1,37 +1,23 @@
-# Build AutoSync Windows portable directly from source
+# Build the Windows app
 
-This folder replaces the old patcher/merge workflows. No previously installed
-AutoSync is needed, and the original source files are never patched in place.
+You only need this to build AutoSync yourself. To use it, [download the latest release](https://github.com/EVA0111/AutoSync/releases/latest).
 
-**Windows 10/11 x64:**
-1. Download the repository source ZIP and extract it.
-2. Double-click `build/windows/build-portable.cmd`.
-3. The builder checks Node.js 22 LTS and Python 3.12. It can install missing
-   build tools via Windows Package Manager (winget), or tells you what to install.
-4. It installs build-time dependencies, runs **all Python unit tests** and the
-   desktop editor tests, downloads FFmpeg and the Python 3.12 embeddable runtime,
-   then produces `dist/AutoSync-v1.4.3-Windows-Portable.zip`.
-5. Extract that ZIP and run `AutoSync.exe`. The finished application bundles
-   Electron, Python, NumPy, SciPy, FFmpeg and FFprobe; the recipient doesn't
-   need Node/Python.
+You need Windows 10 or 11 (64-bit) and an internet connection.
 
-Run PowerShell directly with:
+1. Download or clone this repository.
+2. Double-click `build\windows\build-portable.cmd`.
+3. Find the ZIP in `dist`. Extract it and open `AutoSync.exe`.
+
+The script needs Node.js 22 or newer and Python 3.12. If one is missing, it installs it with winget, or tells you what to install. It then runs all the tests and bundles Electron, Python, NumPy, SciPy and FFmpeg, so the finished app needs nothing else.
+
+It never replaces an earlier build. Move the old one first, or choose another folder:
+
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File build/windows/build-portable.ps1 -OutputDirectory "D:\Builds"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File build\windows\build-portable.ps1 -OutputDirectory "D:\Builds"
 ```
-The base portable package includes pip and the optional
-`requirements-sync-ai.txt` manifest, but does **not** include the large
-PyTorch packages or neural model weights. Users opt in with the in-app
-**Install AI Sync models** button.
 
-Each build refuses to overwrite an existing output, so use an empty build
-destination or move the previous output first. Internet access is needed for
-dependencies. GitHub Actions uses this same script; the tests must pass before
-the ZIP artifact is uploaded. Publishing the v1.4.3 release is performed by the tagged release workflow after successful build and tests.
+The optional subtitle AI isn't included. Users install it from **Settings → Engine**.
 
-Project organization:
-- `AutoSync/*.py`: syncing core, audio/video algorithms and regression tests
-- `AutoSync/desktop/`: Electron interface and interactive editor
-- `AutoSync/sushi/`: bundled subtitle-related assets
-- `build/windows/`: reproducible self-contained Windows build
-- `.github/workflows/`: automated CI using the same build script
+## Publishing a release
+
+GitHub Actions uses the same script. To publish, open **Actions → Build AutoSync from source (Windows x64) → Run workflow** on `main` and tick **publish**. A version that is already released is skipped, so change the version number first.

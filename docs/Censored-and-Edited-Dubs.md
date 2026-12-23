@@ -1,41 +1,40 @@
-# Censored and edited dubs (v1.4.3)
+# Censored and edited dubs
 
-Many older dubs (for example Arabic dubs of Japanese anime) **removed scenes** the studio considered unsuitable, or **re-cut** them from other shots so the story still flowed. If you want the dub's audio on the original, uncut video, AutoSync can find every such change and let you decide what happens to each one.
+Many older dubs removed scenes, or covered them with a frozen picture or a repeated shot. If you want such a dub on the uncut video, AutoSync can find each change and let you decide what to do with it.
 
-Put the **dub as the Source** and the **original as the Target**.
+Use the **dub as Source** and the **uncut original as Target**.
 
-## What AutoSync finds
+## Choose what happens to removed scenes
 
-- **Removed scenes:** footage the original has and the dub does not. For each one AutoSync also notes when the dub shows some other footage in its place.
-- **Dub-only material:** footage the dub has and the original does not (re-created or extended scenes, reused shots). There is no original picture to put this audio on, so it is listed for you but not used.
+In the **Audio** tab, open **Censored or edited dub**:
 
-Example (one real test episode): 6 removed scenes of 1.4–13.7 s (44 s in total) and 11 dub-only spots of 1–5 s.
-
-## Turning it on
-
-In the **Audio** tab, find the **Censored or edited dub** card and choose:
-
-| Choice | What happens to each removed scene |
+| Choice | Result |
 | --- | --- |
-| **Off (the source is complete)** | Normal behaviour. |
-| **Restore with the original audio** | The uncensored scene stays in the video and plays the **original audio**. Its loudness is matched to the dub around it (old originals are often much quieter) and the switches between languages are softened. |
-| **Cut from the video** | The scene is removed from the exported video, as the dub did. The output is shorter by exactly those scenes. |
-| **Recreate the dub's version** | The scene is cut, and what the dub showed instead (a held frame, a repeated shot, a replaced shot) is rebuilt from the original's own pictures, with gentle motion instead of a frozen frame. The result looks like the dub's edit, in the original's picture quality. |
+| **Off** | For a source with nothing removed |
+| **Restore with the original audio** | The scene stays and plays the target's audio, matched in loudness to the dub |
+| **Cut from the video** | The scene is cut from the exported video, as in the dub |
+| **Recreate the dub's version** | The scene is cut, and the freezes, repeats and replaced shots the dub used are rebuilt from the original's better picture |
 
-With **Restore**, you can also give **Subtitles for restored scenes (optional)**: subtitles of the original version. AutoSync saves **&lt;name&gt;.restored_scenes.srt** next to the other outputs, containing only the lines inside the restored scenes, timed to the output, so viewers can follow the original-language parts.
+## Decide scene by scene
 
-## Deciding scene by scene
+Your choice is only the starting point. In [Preview & Edit](Preview-and-Edit.md), click the **Censorship** filter to list the changes. Select a scene and click **Restore (original audio)** or **Cut from video**. Scenes that will be cut are hatched on the picture track.
 
-Open **[Preview & Edit](Preview-and-Edit.md)** and click the **Censorship** filter in the review list. It lists every removed scene ("Removed · restored" or "Removed · cut") and every dub-only spot. Click a scene and use **Restore (original audio)** or **Cut from video** under the list. Scenes set to be cut are hatched "cut on export" on the picture track. Changes can be undone and are kept when you save and export.
+## What gets listed
 
-## Reports
+- **Removed scenes:** in the original but not in the dub, with a note if the dub showed something else there.
+- **Dub-only footage:** in the dub but not in the original. There's no original picture for it, so its audio isn't used unless you choose **Recreate**.
 
-Each job writes **censorship_report.txt** (and **censorship.json**) with every scene: time, length, what the dub did and what AutoSync did. The same summary is at the top of **report.txt**.
+In one real episode, AutoSync found 6 removed scenes (44 seconds in total) and 11 short dub-only spots.
+
+To keep the list as a file, turn on **Save reports and timing plans** in Settings before you sync. The job's report folder then has `censorship_report.txt`.
+
+## Subtitles for restored scenes
+
+Restored scenes play in the original language. With **Restore**, you can add subtitles of the original version, and AutoSync saves `<name>.restored_scenes.srt` next to the other outputs, with only the lines viewers need.
 
 ## Limits
 
-- Dub-only material is reported, not used: the original has no picture for it.
-- The original audio of a restored scene is in the original language; the optional subtitle file helps viewers.
-- Loudness matching is limited to ±20 dB and never clips.
+- Loudness is adjusted by at most 20 dB. A very quiet original can still sound quieter than the dub.
+- Small changes can be missed, so watch the result once before you share it.
 
 [← Wiki home](Home.md)
