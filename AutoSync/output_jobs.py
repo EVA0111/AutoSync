@@ -101,7 +101,7 @@ def run_managed(request,runner):
                     else:
                         review_plan=stage/('edited_plan.json' if (stage/'edited_plan.json').is_file() else 'plan.json')
                         if review_plan.is_file():review=bool(json.loads(review_plan.read_text(encoding='utf-8')).get('review'))
-                        for src,suffix in [('synced.flac','.synced.flac'),('main_episode.mkv','.main.mkv'),('full_episode.mkv','.synced.mkv'),('edited_episode.mkv','.edited.mkv'),('trimmed_episode.mkv','.trimmed.mkv')]:
+                        for src,suffix in [('synced.flac','.synced.flac'),('main_episode.mkv','.main.mkv'),('full_episode.mkv','.synced.mkv'),('edited_episode.mkv','.edited.mkv'),('trimmed_episode.mkv','.trimmed.mkv'),('restored_scenes.srt','.restored_scenes.srt')]:
                             if (stage/src).is_file():candidates.append((stage/src,name+suffix))
                     path_map={}
                     for src,destname in candidates:

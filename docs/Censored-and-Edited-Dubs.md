@@ -30,9 +30,7 @@ To keep the list as a file, turn on **Save reports and timing plans** in Setting
 
 ## Subtitles for restored scenes
 
-Restored scenes play in the original language. With **Restore**, you can add subtitles of the original version, and AutoSync writes `restored_scenes.srt` with only the lines viewers need.
-
-> **Known issue in v1.4.3:** the app doesn't copy this file to the output folder. For now it's only available from the [command line](Settings.md#command-line), with `--censored-dub restore --restored-subtitles FILE`.
+Restored scenes play in the original language. With **Restore**, you can add subtitles of the original version, and AutoSync saves `<name>.restored_scenes.srt` next to the other outputs, with only the lines viewers need.
 
 ## Limits
 
