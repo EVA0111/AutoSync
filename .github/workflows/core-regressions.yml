@@ -30,10 +30,11 @@ jobs:
         # drops a version's build after a newer release: raise the number then.
         # Ubuntu's own FFmpeg (6.1) decodes audio with gaps in its timestamps
         # differently: the audio after a gap lands early (test_audio_gaps), so it
-        # does not test what ships.
+        # does not test what ships. BtbN also deletes and recreates the release
+        # every day, so its files are missing for a moment: keep retrying.
         run: |
           python -m pip install --disable-pip-version-check -r AutoSync/requirements.txt
-          curl -fsSL -o "$RUNNER_TEMP/ffmpeg.tar.xz" https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-gpl-9.1.tar.xz
+          curl -fsSL --retry 10 --retry-delay 30 --retry-all-errors -o "$RUNNER_TEMP/ffmpeg.tar.xz" https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n9.1-latest-linux64-gpl-9.1.tar.xz
           tar -xf "$RUNNER_TEMP/ffmpeg.tar.xz" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/ffmpeg-n9.1-latest-linux64-gpl-9.1/bin" >> "$GITHUB_PATH"
       - name: Show FFmpeg version

@@ -1,4 +1,4 @@
-# How syncing works (v1.4.2)
+# How syncing works (v1.4.3)
 
 ## The idea
 
