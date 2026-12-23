@@ -1,85 +1,77 @@
-# AutoSync v1.4.3
+# AutoSync
 
-An Electron + Python/FFmpeg tool for matching audio and subtitles between
-different video editions, including different playback speeds, openings,
-scene edits, censored scenes and missing footage.
+**Put the audio from one release of a video onto the picture of another, even when the two are edited differently.**
 
-**New in v1.4.3:** a 16-bit option for the synced audio, for smaller files.
-**New in v1.4.2:** Preview & Edit opens about 4 times faster and shows
-its progress. **New in v1.4:** smooth crossfaded joins instead of brief dips, tiny cuts
-found reliably, more than twice as fast, a "recreate" option for censored
-dubs, a full video editor in Preview & Edit and the interface in 10 more
-languages. AI-assisted sync is removed. 36 of 36 regression runs pass,
-measured independently. See the [release notes](AutoSync/RELEASE_NOTES.md)
-and the [wiki](docs/Home.md).
+[![Latest release](https://img.shields.io/github/v/release/EVA0111/AutoSync?label=download)](https://github.com/EVA0111/AutoSync/releases/latest)
+[![Tests](https://github.com/EVA0111/AutoSync/actions/workflows/core-regressions.yml/badge.svg?branch=main)](https://github.com/EVA0111/AutoSync/actions/workflows/core-regressions.yml)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-## Build the portable app
+![The AutoSync main window: three DVD episodes paired with three Blu-ray episodes](docs/images/main-window.webp)
 
-On Windows 10/11 x64, extract this source repository and run:
+You have an old DVD with the dub you like, and a Blu-ray with the picture you want. The two don't line up: the speed is different, scenes are missing, the opening has changed. AutoSync compares the pictures, works out what was cut, added or sped up, and writes a new audio track that fits the Blu-ray.
 
-```bat
-build\windows\build-portable.cmd
+**[Download for Windows](https://github.com/EVA0111/AutoSync/releases/latest)** · [Your first sync](docs/Getting-Started.md) · [Wiki](docs/Home.md) · [Release notes](AutoSync/RELEASE_NOTES.md)
+
+## What it does
+
+- **Follows the picture.** The audio is matched to what is on screen, not to the other soundtrack. Typical error is 9–17 ms ([how this was measured](docs/How-Syncing-Works.md#how-accurate-is-it)).
+- **Handles different edits.** Cuts, added footage, reordered shots, other openings and endings, and speed changes such as 24 to 25 fps.
+- **Repairs censored dubs.** Lists the scenes a dub removed, and lets you restore or cut each one.
+- **Works on whole seasons.** Drop in two folders and AutoSync pairs the episodes by number.
+- **Syncs subtitles too,** using another subtitle, the video, the audio or speech recognition.
+- **Shows its work.** Joins it is unsure about are flagged, and you can check and fix them in the built-in editor.
+
+Your original files are never changed. The app is available in 11 languages.
+
+## Get started
+
+1. [Download the latest release](https://github.com/EVA0111/AutoSync/releases/latest) (Windows 10 or 11, 64-bit) and extract the ZIP.
+2. Open **AutoSync.exe**. Python and FFmpeg are included.
+3. Add the video with the **audio** you want under **Source**, and the video with the **picture** you want under **Target**.
+4. Choose the audio track on each row, then click **Start selected jobs**.
+
+The result is saved in **AutoSync Outputs** next to the target video. The [step-by-step guide](docs/Getting-Started.md) covers each step in detail.
+
+## Check and fix the result
+
+![Preview & Edit: source and target pictures side by side above a timeline with a removed scene and an added scene](docs/images/preview-and-edit.webp)
+
+**Preview & Edit** shows both pictures side by side and lists every join. Play across a join, compare it with the target's own audio, and move the audio by a frame or by 10 ms if it needs it. [Read the guide](docs/Preview-and-Edit.md).
+
+## Limits
+
+- Very dark or frozen shots give the picture matching little to work with, so check the points AutoSync flags there.
+- If the target's picture and sound are already out of sync with each other, AutoSync can't repair that.
+- Audio files without video use an older, less accurate method.
+
+More in [How syncing works](docs/How-Syncing-Works.md#where-it-can-go-wrong).
+
+## Help
+
+Start with [Troubleshooting](docs/Troubleshooting.md). If that doesn't solve it, [open an issue](https://github.com/EVA0111/AutoSync/issues).
+
+## For developers
+
+The app is Electron, and the sync engine is Python with NumPy, SciPy and FFmpeg.
+
+| Path | Contents |
+| --- | --- |
+| `AutoSync/*.py` | Sync engine and its tests. `picture_timeline.py` is the main matcher. |
+| `AutoSync/desktop/` | Electron app, editor and their tests |
+| `AutoSync/sushi/` | Bundled Sushi subtitle support |
+| `build/windows/` | Builds the portable app ([instructions](build/windows/README.md)) |
+
+Run the tests with Python 3.12, Node.js 22 and a recent FFmpeg on your `PATH`:
+
+```sh
+cd AutoSync
+pip install -r requirements.txt
+python -m unittest discover -s . -p "test_*.py"
+npm run test:editor
 ```
 
-The builder installs dependencies in a private build environment and produces
-`dist/AutoSync-v1.4.3-Windows-Portable.zip`. Unzip the result and run
-`AutoSync.exe`; the finished portable application includes Electron,
-Python 3.12, NumPy, SciPy, FFmpeg and FFprobe.
+The engine also runs from the [command line](docs/Settings.md#command-line).
 
-See [build/windows/README.md](build/windows/README.md) for requirements,
-custom destinations and CI build instructions. There are no application
-patchers or merges involved.
+## License
 
-## Wiki (v1.4.3)
-
-New to AutoSync? Start with the **[Wiki](docs/Home.md)**:
-[Getting started](docs/Getting-Started.md) ·
-[Preview & Edit](docs/Preview-and-Edit.md) ·
-[Censored and edited dubs](docs/Censored-and-Edited-Dubs.md) ·
-[How syncing works](docs/How-Syncing-Works.md) ·
-[Troubleshooting](docs/Troubleshooting.md).
-No coding or media folders inside the app are required for the Windows portable release.
-
-## Use
-
-1. Select source and target videos (single pair or batch). Choose audio tracks.
-2. **Save output** is optional: it defaults beside the target video in
-   `AutoSync Outputs`. Browse or enter any other drive/folder instead.
-3. Click **Preview & Edit** to analyze the selected pair and review it on one
-   screen: a review list of every join and flagged point, side-by-side /
-   overlay / difference / wipe pictures, frame-accurate nudges, slow playback
-   and the V1/A1/A2/MIX timeline. A saved plan can also be opened explicitly.
-4. Fix anything by hand (move, trim, split, slip, copy/paste audio without
-   shifting video timing; restore or cut censored scenes) and choose
-   **Save As…** to write a corrected project and exported audio.
-5. Click Start to run a normal job. The sync plan is always saved with the
-   output. When reports are enabled, AutoSync creates an `AutoSync Reports`
-   folder beside the application by default, with a separate folder for
-   each job. Choose another reports location in Settings if preferred.
-
-No original input is modified. If a cut/trim changes the video timeline,
-use its matching synced audio with the exported video.
-
-## Safeguards and limits
-
-- Destructive unmatched-video decisions use audio evidence as a safeguard. Ambiguous material is preserved for review rather than removed without reliable support.
-- Joins that would repeat source audio are refused; uncertain joins are flagged.
-- Limits: frozen or very dark shots, very short re-timed shots, targets whose
-  own picture is out of sync with their soundtrack, and audio-only jobs (older
-  engine). See [How syncing works](docs/How-Syncing-Works.md).
-
-## Source organization
-
-- `AutoSync/*.py` — sync algorithms (`picture_timeline.py` is the main engine), output management, regression tests.
-- `AutoSync/sync_accuracy.py`, `run_sync_matrix.py` — independent accuracy evaluator and regression-matrix runner (media stays local).
-- `AutoSync/desktop/` — Electron app, waveform/editor interaction and tests.
-- `AutoSync/sushi/` — Sushi support and bundled notices.
-- `build/windows/` — reproducible source-to-portable builder.
-- `.github/workflows/build-windows-portable.yml` — CI using the same builder.
-
-Run tests from an activated Python 3.12 environment with requirements
-installed: `python -m unittest discover -s AutoSync -p test_*.py -v`.
-Editor tests: `cd AutoSync && npm install && npm run test:editor`.
-
-By [EVA0111](https://github.com/EVA0111). Built using Electron, Python,
-NumPy, SciPy and FFmpeg; optional subtitle workflows support Sushi.
+[MIT](LICENSE). Made by [EVA0111](https://github.com/EVA0111). Subtitle matching can use [Sushi](AutoSync/sushi/), which is bundled with its own notices.

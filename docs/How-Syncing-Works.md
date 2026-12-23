@@ -1,42 +1,45 @@
-# How syncing works (v1.4.3)
+# How syncing works
 
 ## The idea
 
-The source audio belongs to the source **picture**. So AutoSync finds, for every moment of the target video, which moment of the source shows the same picture, and plays the source audio from there.
+The source audio belongs to the source **picture**. So for each moment of the target, AutoSync finds the moment in the source that shows the same picture, and plays the source audio from there.
 
-Earlier versions lined the source audio up with the target's **own soundtrack**. That sounds equivalent but is not: in real releases a dub track is often 90–250 ms off its own picture, and sometimes re-laid by over a second in places. Following the picture removes that error.
+Lining up the two soundtracks instead sounds simpler, but it's less accurate. In real releases, a dub is often 90–250 ms off its own picture, and sometimes more than a second.
 
 ## Step by step
 
-1. **Pictures.** Both videos are decoded once at low resolution. AutoSync tries letterbox, pillarbox and crop variants to find the framing the two share, and works out the speed difference (for example 25 vs 24 fps).
-2. **Timeline.** For every half second of the target it finds candidate source positions, then chooses the best path through the whole episode at once, allowing for cuts, added footage and removed footage. Recaps and previews that reuse footage are recognised so source audio is never replayed.
-3. **Edits.** Each change in the path becomes a frame-accurate join. Where the picture can't tell (a still or dark shot), the audio decides; footage only the target has is filled with the target's own audio. Slow picture drift inside a shot is confirmed on a 50 fps check and followed with a gentle speed change of at most 5 %.
-4. **Safety.** Joins that would repeat source audio are refused, uncertain joins are flagged for review, and nothing is guessed silently.
-5. **Export.** Audio is cut by sample and re-timed pitch-preserving; video edits are frame-exact.
+1. **Compare the pictures.** AutoSync reads both videos at low resolution, finds the area they share despite black bars or cropping, and works out any speed difference.
+2. **Find the path.** It looks for matching source positions every half second, then picks the best route through the whole episode, allowing for cuts and added scenes. Recaps are recognised, so audio isn't played twice.
+3. **Place the joins.** Each change becomes a join at an exact frame. If the picture is too still or too dark to tell, the audio decides.
+4. **Fill the gaps.** Scenes only the target has play the target's own audio.
+5. **Check for risk.** Joins that would repeat audio are refused, and uncertain ones are flagged for you.
+6. **Export.** Speed is corrected without changing the pitch, and joins are crossfaded.
 
-If one of the videos is missing (audio-only jobs), the older audio-matching engine is used.
+For audio files without video, AutoSync uses an older method that compares the soundtracks.
 
 ## How accurate is it?
 
-AutoSync v1.4.2 was measured on 9 real episode pairs (anime and live action; DVD and Blu-ray; 25/24 fps speed-ups; different openings, recaps, censored scenes) in all 4 output modes, **36 runs**. An independent tool compares every finished output with the original source (picture against sound), without using anything AutoSync computed.
+Typical error is **9–17 ms**, less than one frame.
 
-| | Runs passing |
+This was measured on v1.4.2 with 9 real episode pairs in all 4 output modes. They cover anime and live action, DVD and Blu-ray, 24 and 25 fps, different openings and censored scenes. A separate tool compared each finished file with the original source, without using anything the engine had calculated.
+
+| Version | Runs passed |
 | --- | --- |
-| v1.2.5 | 0 of 56 |
+| v1.4.2 | 36 of 36 |
 | v1.3.0 | 64 of 64 (8 pairs, two matching methods) |
-| **v1.4.2** | **36 of 36** |
+| v1.2.5 | 0 of 56 |
 
-Passing means at least 95 % of measured moments within 100 ms, no 2 s or longer stretch more than 200 ms off, and no repeated audio. Typical error in v1.4.2 is **9–17 ms**. Two test episodes pass with declared exceptions: spots where the target release itself has its picture out of sync with its own soundtrack. AutoSync follows the soundtrack there, as the target does.
+To pass, a run needs at least 95% of measured moments within 100 ms, no stretch of 2 seconds or more that is over 200 ms off, and no repeated audio. Two of the episodes pass with a noted exception, where the target's own picture and sound don't match each other.
 
-Full details: [Sync audit report](Sync-Audit-Report.md).
+The [full report](Sync-Audit-Report.md) has the method and the results for each case.
 
-## Where it can still go wrong
+## Where it can go wrong
 
-- **Frozen or very dark shots:** the picture cannot place a join precisely; the audio decides and the point is flagged.
-- **Very short re-timed shots** (a couple of seconds shifted by a fraction of a second) may be left at the surrounding timing.
-- **A target that is itself out of sync** with its own soundtrack: AutoSync cannot fix the target's picture.
-- **Audio-only jobs** (no video) use the older engine and are less accurate.
+- **Very dark or frozen shots:** the picture can't place a join exactly. The audio decides, and the point is flagged.
+- **Very short shots with changed timing:** a shot of a couple of seconds that is shifted by a fraction of a second may keep the timing around it.
+- **A target that is out of sync with itself:** AutoSync can't fix the target's picture.
+- **Audio files without video:** the older method is less accurate.
 
-Always listen across flagged points in [Preview & Edit](Preview-and-Edit.md).
+Always check flagged points in [Preview & Edit](Preview-and-Edit.md).
 
 [← Wiki home](Home.md)
