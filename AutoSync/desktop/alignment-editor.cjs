@@ -22,7 +22,7 @@ function tempo(rate){
  out.push('atempo='+r.toFixed(6));return out.join(',');
 }
 function createAlignmentEditor(root,python){
- let editor=null,project=null,exportChild=null,prepareChild=null,lastPrepared=null;
+ let editor=null,project=null,exportChild=null,prepareChild=null,lastPrepared=null,exportBitDepth='24';
  let proxyChildren=new Set();
  const html=path.join(__dirname,'alignment-editor.html');
  const page=pathToFileURL(html).href;
@@ -89,6 +89,7 @@ function createAlignmentEditor(root,python){
  function send(kind,payload){
   if(editor&&!editor.isDestroyed())editor.webContents.send('alignment-event',{kind,payload});
  }
+ function setBitDepth(value){exportBitDepth=String(value)==='16'?'16':'24';}
  async function open(parent,knownPlan=null){
   if(editor&&!editor.isDestroyed()){editor.focus();return true;}
   let file=knownPlan;
@@ -129,7 +130,7 @@ function createAlignmentEditor(root,python){
   for(const field of ['source','target']){
    if(typeof values[field]!=='string'||!path.isAbsolute(values[field])||!fs.existsSync(values[field]))throw Error('Choose a valid '+field+' video.');
   }
-  const key=JSON.stringify(values);
+  const key=JSON.stringify({...values,bit_depth:undefined});   // export only: no new analysis needed
   if(lastPrepared?.key===key&&fs.existsSync(lastPrepared.file))return open(parent,lastPrepared.file);
   const location=typeof preferredDirectory==='string'&&path.isAbsolute(preferredDirectory)&&fs.existsSync(preferredDirectory)?preferredDirectory:path.dirname(values.target);
   const selected=await dialog.showOpenDialog(parent,{
@@ -422,7 +423,7 @@ function createAlignmentEditor(root,python){
   const [bin,prefix]=python();
   return new Promise((resolve)=>{
    let tail='';
-   exportChild=spawn(bin,[...prefix,'-u',path.join(root,'autosync.py'),'--render-plan',project.outputPlan,'--reference-fallback','--allow-uncertain-cuts'],{cwd:root,env:{...process.env,PYTHONIOENCODING:'utf-8',PYTHONUNBUFFERED:'1'},windowsHide:true});
+   exportChild=spawn(bin,[...prefix,'-u',path.join(root,'autosync.py'),'--render-plan',project.outputPlan,'--reference-fallback','--allow-uncertain-cuts','--bit-depth',exportBitDepth],{cwd:root,env:{...process.env,PYTHONIOENCODING:'utf-8',PYTHONUNBUFFERED:'1'},windowsHide:true});
    const child=exportChild;
    child.stdout.on('data',x=>{const s=x.toString();tail=(tail+s).slice(-2000);send('export-log',s);});
    child.stderr.on('data',x=>{const s=x.toString();tail=(tail+s).slice(-2000);send('export-log',s);});
@@ -436,6 +437,6 @@ function createAlignmentEditor(root,python){
   const error=await shell.openPath(path.dirname(project.outputPlan));
   if(error)throw Error(error);
  });
- return {open,analyzeAndOpen,isBusy:()=>Boolean(prepareChild),close(){if(prepareChild)try{prepareChild.kill();}catch{};if(editor&&!editor.isDestroyed())editor.close();}};
+ return {open,analyzeAndOpen,setBitDepth,isBusy:()=>Boolean(prepareChild),close(){if(prepareChild)try{prepareChild.kill();}catch{};if(editor&&!editor.isDestroyed())editor.close();}};
 }
 module.exports={createAlignmentEditor};

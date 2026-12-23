@@ -545,6 +545,7 @@
 "Go to start": "Ir al inicio",
 "Go to timestamp": "Ir al instante",
 "H.264 preset": "Preajuste H.264",
+"Synced audio bit depth": "Profundidad de bits del audio sincronizado",
 "I checked the subtitle pairs and track choices.": "He revisado los pares de subtítulos y la elección de pistas.",
 "Include audio jobs": "Incluir tareas de audio",
 "Include subtitle jobs": "Incluir tareas de subtítulos",

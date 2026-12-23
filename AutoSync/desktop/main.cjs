@@ -32,6 +32,7 @@ app.whenReady().then(()=>{
   trusted(e);
   if(child)throw Error('Finish the running sync job before opening Preview & Edit.');
   if(!request||typeof request!=='object'||JSON.stringify(request).length>100000)throw Error('Invalid Preview & Edit request.');
+  alignmentEditor.setBitDepth(request.bitDepth);
   if(request.plan)return alignmentEditor.open(win,request.plan);
   if(!request.job&&lastPlan&&fs.existsSync(lastPlan))return alignmentEditor.open(win,lastPlan);
   // Reuse an already-completed analysis for this media pair.

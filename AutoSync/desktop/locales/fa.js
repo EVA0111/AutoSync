@@ -545,6 +545,7 @@
 "Go to start": "رفتن به آغاز",
 "Go to timestamp": "رفتن به زمان",
 "H.264 preset": "پیش‌تنظیم H.264",
+"Synced audio bit depth": "عمق بیت صدای همگام‌شده",
 "I checked the subtitle pairs and track choices.": "جفت‌های زیرنویس و انتخاب ترک‌ها را بررسی کردم.",
 "Include audio jobs": "شامل کارهای صدا",
 "Include subtitle jobs": "شامل کارهای زیرنویس",

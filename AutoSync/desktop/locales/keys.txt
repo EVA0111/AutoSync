@@ -542,6 +542,7 @@ Go to frame number
 Go to start
 Go to timestamp
 H.264 preset
+Synced audio bit depth
 I checked the subtitle pairs and track choices.
 Include audio jobs
 Include subtitle jobs

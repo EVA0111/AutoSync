@@ -542,6 +542,7 @@ Zu Bildnummer
 Zum Anfang
 Zu Zeitpunkt
 H.264-Voreinstellung
+Bittiefe des synchronisierten Tons
 Ich habe Untertitelpaare und Spurwahl geprüft.
 Ton-Aufträge einbeziehen
 Untertitel-Aufträge einbeziehen

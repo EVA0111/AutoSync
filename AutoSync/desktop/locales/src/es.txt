@@ -542,6 +542,7 @@ Ir al número de fotograma
 Ir al inicio
 Ir al instante
 Preajuste H.264
+Profundidad de bits del audio sincronizado
 He revisado los pares de subtítulos y la elección de pistas.
 Incluir tareas de audio
 Incluir tareas de subtítulos

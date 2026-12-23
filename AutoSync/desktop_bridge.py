@@ -39,7 +39,7 @@ def run_request(request):
             return run(arguments(request.get('values',{})))
         v={k:d for k,_,d in FIELDS}
         v.update({k:'' for k in ['source','target','audio','reference','out','batch','plan']})
-        v.update(mode='Keep target opening / ending',video_codec='h264',video_preset='veryfast')
+        v.update(mode='Keep target opening / ending',video_codec='h264',video_preset='veryfast',bit_depth='24')
         v.update({k:False for k in ['audio_only','analyze_only','reference_fallback','remove_unmatched_video','allow_uncertain_cuts']})
         v.update(censored_dub='',restored_subtitles='')
         supplied=dict(request['values']);supplied.pop('sync_method',None)   # saved jobs from older versions

@@ -545,6 +545,7 @@
 "Go to start": "शुरुआत पर जाएँ",
 "Go to timestamp": "समय पर जाएँ",
 "H.264 preset": "H.264 प्रीसेट",
+"Synced audio bit depth": "सिंक किए गए ऑडियो की बिट डेप्थ",
 "I checked the subtitle pairs and track choices.": "मैंने सबटाइटल जोड़े और ट्रैक चुनाव जाँच लिए हैं।",
 "Include audio jobs": "ऑडियो कार्य शामिल करें",
 "Include subtitle jobs": "सबटाइटल कार्य शामिल करें",
