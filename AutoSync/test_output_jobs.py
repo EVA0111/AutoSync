@@ -84,7 +84,7 @@ class OutputTests(unittest.TestCase):
    self.assertTrue((out/'same.alignment (2).json').exists())
  def test_restored_scene_subtitles_are_published_and_never_overwritten(self):
   with tempfile.TemporaryDirectory() as td:
-   root=Path(td);out=root/'out';work=root/'work';work.mkdir()
+   root=Path(td).resolve();out=root/'out';work=root/'work';work.mkdir()
    def runner(job):
     p=Path(job['values']['out']);p.mkdir(exist_ok=True)
     (p/'synced.flac').write_bytes(b'media')
