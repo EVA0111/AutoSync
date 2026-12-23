@@ -82,6 +82,25 @@ class OutputTests(unittest.TestCase):
    self.assertEqual(run_managed(request,runner),0)
    self.assertTrue((out/'same.alignment.json').exists())
    self.assertTrue((out/'same.alignment (2).json').exists())
+ def test_restored_scene_subtitles_are_published_and_never_overwritten(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);out=root/'out';work=root/'work';work.mkdir()
+   def runner(job):
+    p=Path(job['values']['out']);p.mkdir(exist_ok=True)
+    (p/'synced.flac').write_bytes(b'media')
+    (p/'restored_scenes.srt').write_text(job['task'])
+    return 0
+   plan=root/'ep01.json';plan.write_text('{}')
+   def request(task,values):return {'output_dir':str(out),'work_root':str(work),'jobs':[{'task':task,'values':values}]}
+   buf=io.StringIO()
+   with contextlib.redirect_stdout(buf):
+    self.assertEqual(run_managed(request('Single episode',{'target':'ep01.mkv'}),runner),0)
+    self.assertEqual(run_managed(request('Saved plan',{'plan':str(plan)}),runner),0)
+   first=out/'ep01.restored_scenes.srt';second=out/'ep01.restored_scenes (2).srt'
+   self.assertCountEqual(out.glob('*.srt'),[first,second])
+   self.assertEqual(first.read_text(),'Single episode');self.assertEqual(second.read_text(),'Saved plan')
+   results=[json.loads(line.split('=',1)[1]) for line in buf.getvalue().splitlines() if line.startswith('AUTOSYNC_RESULT=')]
+   self.assertIn(str(first),results[0]['files']);self.assertIn(str(second),results[1]['files'])
  def test_missing_destination_and_nested_reports_block_before_work(self):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td);jobs=[{'task':'Single episode','values':{}}]

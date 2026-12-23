@@ -22,7 +22,7 @@ In the **Audio** tab, find the **Censored or edited dub** card and choose:
 | **Cut from the video** | The scene is removed from the exported video, as the dub did. The output is shorter by exactly those scenes. |
 | **Recreate the dub's version** | The scene is cut, and what the dub showed instead (a held frame, a repeated shot, a replaced shot) is rebuilt from the original's own pictures, with gentle motion instead of a frozen frame. The result looks like the dub's edit, in the original's picture quality. |
 
-With **Restore**, you can also give **Subtitles for restored scenes (optional)**: subtitles of the original version. AutoSync writes **restored_scenes.srt** containing only the lines inside the restored scenes, timed to the output, so viewers can follow the original-language parts.
+With **Restore**, you can also give **Subtitles for restored scenes (optional)**: subtitles of the original version. AutoSync saves **&lt;name&gt;.restored_scenes.srt** next to the other outputs, containing only the lines inside the restored scenes, timed to the output, so viewers can follow the original-language parts.
 
 ## Deciding scene by scene
 
