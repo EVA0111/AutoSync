@@ -1027,3 +1027,8 @@ Vorschau & Bearbeiten: Bilder werden abgeglichen (3 von 4)…
 Vorschau & Bearbeiten: Editor wird geöffnet (4 von 4)…
 Quellton endet
 Der Quellton endet {0} s vor diesem Clip. Der Rest bleibt stumm, sofern dort nicht der Ziel-Ton verwendet wird.
+Format des synchronisierten Tons
+Anleitung ↗
+AutoSync-Anleitung im Browser öffnen
+Neu bei AutoSync? Die Anleitung zeigt Schritt für Schritt die erste Synchronisierung.
+Anleitung öffnen

@@ -1027,3 +1027,8 @@ Vista previa y edición: emparejando las imágenes (3 de 4)…
 Vista previa y edición: abriendo el editor (4 de 4)…
 El audio de origen termina
 El audio de origen termina {0} s antes que este clip. El resto queda en silencio, salvo que uses ahí el audio de destino.
+Formato del audio sincronizado
+Guía ↗
+Abrir la guía de AutoSync en el navegador
+¿Es tu primera vez con AutoSync? La guía muestra paso a paso tu primera sincronización.
+Abrir la guía

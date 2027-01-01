@@ -1029,5 +1029,10 @@
 "Preview & Edit: matching the pictures (3 of 4)…": "پیش‌نمایش و ویرایش: تطبیق تصاویر (۳ از ۴)…",
 "Preview & Edit: opening the editor (4 of 4)…": "پیش‌نمایش و ویرایش: باز کردن ویرایشگر (۴ از ۴)…",
 "Source audio ends": "صدای منبع تمام می‌شود",
-"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "صدای منبع {0} ثانیه پیش از پایان این کلیپ تمام می‌شود. بقیه بی‌صداست، مگر اینکه آنجا از صدای مقصد استفاده کنید."
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "صدای منبع {0} ثانیه پیش از پایان این کلیپ تمام می‌شود. بقیه بی‌صداست، مگر اینکه آنجا از صدای مقصد استفاده کنید.",
+"Synced audio format": "قالب صدای همگام‌شده",
+"Guide ↗": "راهنما ↗",
+"Open the AutoSync guide in your browser": "باز کردن راهنمای AutoSync در مرورگر",
+"New to AutoSync? The guide shows your first sync step by step.": "تازه با AutoSync آشنا شده‌اید؟ راهنما نخستین همگام‌سازی را گام‌به‌گام نشان می‌دهد.",
+"Open the guide": "باز کردن راهنما"
 };

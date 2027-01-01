@@ -47,7 +47,7 @@ When it finishes, the **Jobs** tab shows each result as **Finished**, **Needs re
 
 | File | What it is |
 | --- | --- |
-| `….synced.flac` | The synced audio |
+| `….synced.flac` | The synced audio (`….synced.wav` if you [chose WAV](Settings.md#wav-instead-of-flac)) |
 | `….synced.mkv` | The full target video with your audio (**Keep opening & ending**) |
 | `….main.mkv` | The episode without opening and ending (**Main episode only**) |
 | `….edited.mkv` | The video with scenes cut, if you chose to cut any |

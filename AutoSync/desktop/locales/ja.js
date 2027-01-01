@@ -1029,5 +1029,10 @@
 "Preview & Edit: matching the pictures (3 of 4)…": "プレビューと編集：映像を照合中（4 中 3）…",
 "Preview & Edit: opening the editor (4 of 4)…": "プレビューと編集：エディターを開いています（4 中 4）…",
 "Source audio ends": "ソース音声の終わり",
-"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "ソース音声はこのクリップより {0} 秒早く終わります。ターゲット音声を使わない限り、残りは無音になります。"
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "ソース音声はこのクリップより {0} 秒早く終わります。ターゲット音声を使わない限り、残りは無音になります。",
+"Synced audio format": "同期済み音声の形式",
+"Guide ↗": "ガイド ↗",
+"Open the AutoSync guide in your browser": "AutoSync ガイドをブラウザーで開く",
+"New to AutoSync? The guide shows your first sync step by step.": "AutoSync は初めてですか？ガイドで最初の同期を手順ごとに説明しています。",
+"Open the guide": "ガイドを開く"
 };

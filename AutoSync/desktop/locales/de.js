@@ -1029,5 +1029,10 @@
 "Preview & Edit: matching the pictures (3 of 4)…": "Vorschau & Bearbeiten: Bilder werden abgeglichen (3 von 4)…",
 "Preview & Edit: opening the editor (4 of 4)…": "Vorschau & Bearbeiten: Editor wird geöffnet (4 von 4)…",
 "Source audio ends": "Quellton endet",
-"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "Der Quellton endet {0} s vor diesem Clip. Der Rest bleibt stumm, sofern dort nicht der Ziel-Ton verwendet wird."
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "Der Quellton endet {0} s vor diesem Clip. Der Rest bleibt stumm, sofern dort nicht der Ziel-Ton verwendet wird.",
+"Synced audio format": "Format des synchronisierten Tons",
+"Guide ↗": "Anleitung ↗",
+"Open the AutoSync guide in your browser": "AutoSync-Anleitung im Browser öffnen",
+"New to AutoSync? The guide shows your first sync step by step.": "Neu bei AutoSync? Die Anleitung zeigt Schritt für Schritt die erste Synchronisierung.",
+"Open the guide": "Anleitung öffnen"
 };

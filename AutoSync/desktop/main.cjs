@@ -20,6 +20,7 @@ app.whenReady().then(()=>{
  win=new BrowserWindow({width:1240,height:900,minWidth:880,minHeight:660,backgroundColor:'#11151d',title:`AutoSync v${require('../package.json').version}`,webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true}});
  win.removeMenu();win.loadFile(path.join(__dirname,'index.html'));win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',e=>e.preventDefault());
  win.on('close',e=>{if(child&&!quitting){e.preventDefault();dialog.showMessageBox(win,{type:'question',message:'Stop the running job and close?',detail:'Partial output and temporary files may remain.',buttons:['Keep running','Stop and close'],defaultId:0,cancelId:0}).then(r=>{if(r.response===1){quitting=true;stop();}});}});
+ ipcMain.handle('open-guide',async e=>{trusted(e);await shell.openExternal('https://github.com/EVA0111/AutoSync/blob/main/docs/Home.md');});
  ipcMain.handle('open-github-profile',async e=>{trusted(e);await shell.openExternal('https://github.com/EVA0111');});
  ipcMain.handle('default-reports-path',e=>{
   trusted(e);
@@ -32,7 +33,7 @@ app.whenReady().then(()=>{
   trusted(e);
   if(child)throw Error('Finish the running sync job before opening Preview & Edit.');
   if(!request||typeof request!=='object'||JSON.stringify(request).length>100000)throw Error('Invalid Preview & Edit request.');
-  alignmentEditor.setBitDepth(request.bitDepth);
+  alignmentEditor.setBitDepth(request.bitDepth);alignmentEditor.setAudioFormat(request.audioFormat);
   if(request.plan)return alignmentEditor.open(win,request.plan);
   if(!request.job&&lastPlan&&fs.existsSync(lastPlan))return alignmentEditor.open(win,lastPlan);
   // Reuse an already-completed analysis for this media pair.

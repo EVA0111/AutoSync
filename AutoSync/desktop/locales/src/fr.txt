@@ -1027,3 +1027,8 @@ Aperçu & Montage : correspondance des images (3 sur 4)…
 Aperçu & Montage : ouverture de l’éditeur (4 sur 4)…
 Fin de l’audio source
 L’audio source se termine {0} s avant ce clip. Le reste est silencieux, sauf si vous y utilisez l’audio cible.
+Format de l’audio synchronisé
+Guide ↗
+Ouvrir le guide AutoSync dans le navigateur
+Vous découvrez AutoSync ? Le guide montre votre première synchronisation étape par étape.
+Ouvrir le guide

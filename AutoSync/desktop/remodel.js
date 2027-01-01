@@ -2,10 +2,20 @@
 const topbar=document.createElement('div');topbar.className='topbar';
 const brand=document.querySelector('.brand');const github=$('github-profile');
 const settingsButton=document.createElement('button');settingsButton.id='open-settings';settingsButton.textContent='⚙ Settings';settingsButton.onclick=()=>{workspace=workspace==='Settings'?'Sync jobs':'Settings';applyWorkspace();};
-topbar.append(brand,settingsButton,github);document.body.prepend(topbar);
+const guide=document.createElement('button');guide.id='open-guide';guide.className='github-profile';guide.textContent='Guide ↗';guide.title='Open the AutoSync guide in your browser';
+const openGuide=()=>window.autosync.openGuide().catch(error);guide.onclick=openGuide;
+topbar.append(brand,settingsButton,guide,github);document.body.prepend(topbar);
 // Interface language (i18n.js loads after this file).
 document.addEventListener('DOMContentLoaded',()=>{if(globalThis.I18N)settingsButton.before(I18N.picker());});
 const nav=document.querySelector('nav');nav.className='workspace-tabs';topbar.after(nav);
+// First launch: point to the guide once. Opening or closing it hides it for good.
+if(!localStorage.getItem('autosync-welcome-seen')){
+ const welcome=document.createElement('div');welcome.id='welcome';welcome.className='welcome';
+ const text=document.createElement('span');text.textContent='New to AutoSync? The guide shows your first sync step by step.';
+ const open=document.createElement('button'),close=document.createElement('button');open.className='primary';open.textContent='Open the guide';close.textContent='Close';
+ const done=()=>{localStorage.setItem('autosync-welcome-seen','1');welcome.remove();};
+ open.onclick=()=>{done();openGuide();};close.onclick=done;welcome.append(text,open,close);document.querySelector('main').prepend(welcome);
+}
 const syncNav=nav.querySelector('[data-task="Sync jobs"]');syncNav.classList.add('hidden');settingsNav.classList.add('hidden');
 for(const [key,label] of [['audio','Audio'],['subtitles','Subtitles'],['jobs','Jobs']]){const b=document.createElement('button');b.className='tab';b.dataset.tab=key;b.textContent=label;b.onclick=()=>{activeTab=key;workspace='Sync jobs';applyWorkspace();};nav.append(b);}
 document.querySelector('aside').remove();document.querySelector('main>header').classList.add('hidden');

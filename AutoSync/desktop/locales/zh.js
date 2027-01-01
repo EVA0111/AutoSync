@@ -1029,5 +1029,10 @@
 "Preview & Edit: matching the pictures (3 of 4)…": "预览与编辑：正在匹配画面（第 3 步，共 4 步）…",
 "Preview & Edit: opening the editor (4 of 4)…": "预览与编辑：正在打开编辑器（第 4 步，共 4 步）…",
 "Source audio ends": "源音频结束",
-"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "源音频比此片段早 {0} 秒结束。除非在该处使用目标音频，否则其余部分为静音。"
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "源音频比此片段早 {0} 秒结束。除非在该处使用目标音频，否则其余部分为静音。",
+"Synced audio format": "同步后音频的格式",
+"Guide ↗": "指南 ↗",
+"Open the AutoSync guide in your browser": "在浏览器中打开 AutoSync 指南",
+"New to AutoSync? The guide shows your first sync step by step.": "初次使用 AutoSync？指南会逐步演示首次同步。",
+"Open the guide": "打开指南"
 };

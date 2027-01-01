@@ -26,6 +26,11 @@ To choose 16-bit or 24-bit yourself, turn on **Enable advanced audio settings** 
 
 Thanks to [djpain](https://github.com/djpain) for raising this and for the original 16-bit prototype.
 
+## Also new
+
+- **WAV export.** With advanced audio settings on, set **Synced audio format** to **WAV**. It holds the same audio as the FLAC, for programs that have trouble with FLAC.
+- **A link to the guide.** It's always in the top bar, and AutoSync points to it the first time you open the app.
+
 ## Fixed
 
 - **Accents and special characters.** Exporting from Preview & Edit no longer fails when a file or folder name has accents or other special characters.

@@ -1029,5 +1029,10 @@
 "Preview & Edit: matching the pictures (3 of 4)…": "المعاينة والتحرير: مطابقة الصور (3 من 4)…",
 "Preview & Edit: opening the editor (4 of 4)…": "المعاينة والتحرير: فتح المحرر (4 من 4)…",
 "Source audio ends": "ينتهي صوت المصدر",
-"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "ينتهي صوت المصدر قبل نهاية هذا المقطع بمقدار {0} ث. يبقى الباقي صامتًا ما لم تستخدم صوت الهدف هناك."
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "ينتهي صوت المصدر قبل نهاية هذا المقطع بمقدار {0} ث. يبقى الباقي صامتًا ما لم تستخدم صوت الهدف هناك.",
+"Synced audio format": "تنسيق الصوت المتزامن",
+"Guide ↗": "الدليل ↗",
+"Open the AutoSync guide in your browser": "افتح دليل AutoSync في المتصفح",
+"New to AutoSync? The guide shows your first sync step by step.": "هل أنت جديد على AutoSync؟ يوضح الدليل أول مزامنة لك خطوة بخطوة.",
+"Open the guide": "افتح الدليل"
 };

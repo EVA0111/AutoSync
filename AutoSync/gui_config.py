@@ -36,12 +36,14 @@ def build_command(values, job_type):
     if values.get('reference_fallback') and values.get('remove_unmatched_video'):raise ValueError('Choose reference fallback or remove unmatched video, not both.')
     bit_depth=str(values.get('bit_depth') or 'auto')
     if bit_depth not in ('auto','16','24'):raise ValueError('Synced audio bit depth must be auto, 16 or 24.')
+    audio_format=str(values.get('audio_format') or 'flac')
+    if audio_format not in ('flac','wav'):raise ValueError('Synced audio format must be flac or wav.')
     v=values;cmd=[sys.executable,'-u',str(ROOT/'autosync.py')]
     if job_type=='Saved plan':
         cmd+=['--render-plan',check_file(v['plan'],'Saved plan')]
         for flag in ['reference_fallback','remove_unmatched_video','allow_uncertain_cuts']:
             if v.get(flag):cmd.append('--'+flag.replace('_','-'))
-        cmd+=['--video-codec',v['video_codec'],'--video-preset',v['video_preset'],'--bit-depth',bit_depth]
+        cmd+=['--video-codec',v['video_codec'],'--video-preset',v['video_preset'],'--bit-depth',bit_depth,'--audio-format',audio_format]
         return cmd,Path(v['plan']).resolve().parent
     mode=MODES[v['mode']][0]
     if mode:cmd.append(mode)
@@ -107,5 +109,5 @@ def build_command(values, job_type):
         cmd+=['--censored-dub',censored]
         if subtitles:cmd+=['--restored-subtitles',check_file(subtitles,'Subtitles for restored scenes')]
     elif subtitles:raise ValueError('Subtitles for restored scenes need the censored-dub option.')
-    cmd+=['--video-codec',v['video_codec'],'--video-preset',v['video_preset'],'--bit-depth',bit_depth]
+    cmd+=['--video-codec',v['video_codec'],'--video-preset',v['video_preset'],'--bit-depth',bit_depth,'--audio-format',audio_format]
     return cmd,out

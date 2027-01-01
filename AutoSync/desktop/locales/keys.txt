@@ -1027,3 +1027,8 @@ Preview & Edit: matching the pictures (3 of 4)…
 Preview & Edit: opening the editor (4 of 4)…
 Source audio ends
 The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.
+Synced audio format
+Guide ↗
+Open the AutoSync guide in your browser
+New to AutoSync? The guide shows your first sync step by step.
+Open the guide

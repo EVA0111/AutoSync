@@ -570,6 +570,22 @@ def render(plan,out,reference_fallback,allow_uncertain_cuts=False,bit_depth='aut
         shutil.move(temp,output)
     return output
 
+def deliver(audio,audio_format):
+    """Replace the synced FLAC with an identical WAV when one was asked for.
+
+    Done last, because checks and video exports read the FLAC."""
+    audio=Path(audio)
+    if audio_format!='wav' or audio.suffix=='.wav':return audio
+    dest=audio.with_suffix('.wav');partial=audio.with_name('synced.partial.wav')
+    bits=source_bit_depth(audio_streams(audio)[0])
+    try:
+        # RF64 takes over past WAV's 4 GB limit (long 5.1 tracks).
+        vc.run([vc.binary('ffmpeg'),'-v','error','-nostdin','-y','-i',str(audio),'-c:a',f'pcm_s{bits}le','-rf64','auto',str(partial)])
+        vc.finish_partial(partial,dest)
+    finally:vc.discard_partial(partial)
+    audio.unlink()
+    return dest
+
 def should_verify_export(method, reference_features, plan):
     """Audio-evidence plans get a sampled output check against the target reference."""
     return (reference_features is not None
@@ -939,17 +955,18 @@ def _run_job(job,args):
         if plan.get('censorship') and args.restored_subtitles:restored_subtitle_file(args.restored_subtitles,rendered,out)
         if rendered.get('video_edits'):
             from video_edits import export_video
-            video=export_video(rendered,output,out,args.video_codec,args.video_preset);say(f'Saved {video}. Use the synced FLAC with this edited video.')
+            video=export_video(rendered,output,out,args.video_codec,args.video_preset);say(f'Saved {video}. Use the synced audio with this edited video.')
         elif args.main_only:
             from main_episode import export_video
-            video=export_video(plan,output,out,args.video_codec,args.video_preset);say(f'Saved {video}. Synced FLAC matches this trimmed video, not the original target.')
+            video=export_video(plan,output,out,args.video_codec,args.video_preset);say(f'Saved {video}. Synced audio matches this trimmed video, not the original target.')
         elif 'target' in input_meta:
             from input_trims import export_target
-            video=export_target(plan,output,out,args.video_codec,args.video_preset);say(f'Saved {video}. Synced FLAC fits this trimmed target.')
+            video=export_target(plan,output,out,args.video_codec,args.video_preset);say(f'Saved {video}. Synced audio fits this trimmed target.')
         elif args.keep_target_op_ed:
             from main_episode import export_full_video
             video=export_full_video(plan,output,out);say(f'Saved {video}. Complete target video with target opening/ending and synced source main audio.')
-        else:say(f'Saved {output}. '+mux_advice(target))
+        else:output=deliver(output,args.audio_format);say(f'Saved {output}. '+mux_advice(target))
+        deliver(output,args.audio_format)
     return out
 
 def mux_advice(target):
@@ -1019,6 +1036,7 @@ def main():
     p.add_argument('--scene-threshold',type=float,default=.15)
     p.add_argument('--audio-only',action='store_true');p.add_argument('--analyze-only',action='store_true')
     p.add_argument('--bit-depth',type=lambda x:x if x=='auto' else int(x),choices=('auto',16,24),default='auto',help='Bit depth of the synced FLAC. auto (default) writes 16-bit when the source audio is 16-bit and 24-bit otherwise; at 16, samples that need rounding are dithered')
+    p.add_argument('--audio-format',choices=('flac','wav'),default='flac',help='Format of the synced audio file. Both are lossless; WAV is larger. Exported videos always carry FLAC')
     p.add_argument('--timing',choices=['picture','audio'],default='picture',help='picture: map target pictures to source pictures (default when both videos are given); audio: legacy cross-soundtrack anchors')
     p.add_argument('--remove-unmatched-video',action='store_true',help='Remove target sections with no source audio and export edited video + FLAC')
     p.add_argument('--censored-dub',choices=('restore','cut','recreate'),help='Source is a censored or re-edited dub: report every scene it removed and either restore it with the original audio or cut it from the video (per scene in Preview & Edit); recreate also cuts them and rebuilds the dub freezes and repeats from the target pictures, so all dub audio is kept')
@@ -1056,6 +1074,7 @@ def main():
         elif plan.get('keep_target_op_ed'):
             from main_episode import export_full_video
             export_full_video(plan,audio,path.parent)
+        deliver(audio,args.audio_format)
         return
     jobs=[]
     if args.batch:

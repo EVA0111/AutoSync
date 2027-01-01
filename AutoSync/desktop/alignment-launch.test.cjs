@@ -108,6 +108,10 @@ test('Preview & Edit auto-analyzes selected source/target and saves edits in an 
    instance.setBitDepth(chosen);await editorHandlers.get('align-export')(event);
    const args=exportArgs.at(-1);assert.equal(args[args.indexOf('--bit-depth')+1],expected);
   }
+  for(const [chosen,expected] of [[undefined,'flac'],['wav','wav'],['mp3','flac']]){
+   instance.setAudioFormat(chosen);await editorHandlers.get('align-export')(event);
+   const args=exportArgs.at(-1);assert.equal(args[args.indexOf('--audio-format')+1],expected);
+  }
   // Saves are suggested beside the analysis and earlier outputs, never nested inside them.
   assert.equal(path.dirname(saveDialogs[0]),temp);
   const edit=[{kind:'audio',target_start:0,target_end:2,source_start:.12,speed:1}];

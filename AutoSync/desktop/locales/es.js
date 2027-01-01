@@ -1029,5 +1029,10 @@
 "Preview & Edit: matching the pictures (3 of 4)…": "Vista previa y edición: emparejando las imágenes (3 de 4)…",
 "Preview & Edit: opening the editor (4 of 4)…": "Vista previa y edición: abriendo el editor (4 de 4)…",
 "Source audio ends": "El audio de origen termina",
-"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "El audio de origen termina {0} s antes que este clip. El resto queda en silencio, salvo que uses ahí el audio de destino."
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "El audio de origen termina {0} s antes que este clip. El resto queda en silencio, salvo que uses ahí el audio de destino.",
+"Synced audio format": "Formato del audio sincronizado",
+"Guide ↗": "Guía ↗",
+"Open the AutoSync guide in your browser": "Abrir la guía de AutoSync en el navegador",
+"New to AutoSync? The guide shows your first sync step by step.": "¿Es tu primera vez con AutoSync? La guía muestra paso a paso tu primera sincronización.",
+"Open the guide": "Abrir la guía"
 };

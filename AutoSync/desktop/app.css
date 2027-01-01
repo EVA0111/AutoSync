@@ -48,6 +48,8 @@ summary span{font-weight:400;color:var(--dim);margin-left:6px;font-size:12px}
 .github-profile{font-size:11px;color:var(--muted);background:transparent}
 main{max-width:1500px;margin:0 auto;padding:16px 18px 24px}
 main>header{display:none}
+.welcome{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.welcome span{flex:1}
 
 /* Work area: files column + job-settings column */
 .work-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}

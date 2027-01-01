@@ -1029,5 +1029,10 @@
 "Preview & Edit: matching the pictures (3 of 4)…": "미리보기 및 편집: 영상 맞추는 중 (4단계 중 3)…",
 "Preview & Edit: opening the editor (4 of 4)…": "미리보기 및 편집: 편집기 여는 중 (4단계 중 4)…",
 "Source audio ends": "소스 오디오 끝",
-"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "소스 오디오가 이 클립보다 {0}초 먼저 끝납니다. 그 부분에 대상 오디오를 사용하지 않으면 나머지는 무음입니다."
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "소스 오디오가 이 클립보다 {0}초 먼저 끝납니다. 그 부분에 대상 오디오를 사용하지 않으면 나머지는 무음입니다.",
+"Synced audio format": "동기화된 오디오 형식",
+"Guide ↗": "가이드 ↗",
+"Open the AutoSync guide in your browser": "브라우저에서 AutoSync 가이드 열기",
+"New to AutoSync? The guide shows your first sync step by step.": "AutoSync가 처음이신가요? 가이드에서 첫 동기화를 단계별로 안내합니다.",
+"Open the guide": "가이드 열기"
 };

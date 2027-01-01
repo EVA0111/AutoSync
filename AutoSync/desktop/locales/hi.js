@@ -1029,5 +1029,10 @@
 "Preview & Edit: matching the pictures (3 of 4)…": "पूर्वावलोकन और संपादन: चित्रों का मिलान हो रहा है (4 में से 3)…",
 "Preview & Edit: opening the editor (4 of 4)…": "पूर्वावलोकन और संपादन: संपादक खुल रहा है (4 में से 4)…",
 "Source audio ends": "स्रोत ऑडियो समाप्त",
-"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "स्रोत ऑडियो इस क्लिप से {0} से. पहले समाप्त हो जाता है। बाकी हिस्सा मौन रहेगा, जब तक आप वहाँ लक्ष्य ऑडियो इस्तेमाल न करें।"
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "स्रोत ऑडियो इस क्लिप से {0} से. पहले समाप्त हो जाता है। बाकी हिस्सा मौन रहेगा, जब तक आप वहाँ लक्ष्य ऑडियो इस्तेमाल न करें।",
+"Synced audio format": "सिंक किए गए ऑडियो का फ़ॉर्मैट",
+"Guide ↗": "गाइड ↗",
+"Open the AutoSync guide in your browser": "AutoSync गाइड ब्राउज़र में खोलें",
+"New to AutoSync? The guide shows your first sync step by step.": "AutoSync पर नए हैं? गाइड आपका पहला सिंक चरण-दर-चरण दिखाती है।",
+"Open the guide": "गाइड खोलें"
 };

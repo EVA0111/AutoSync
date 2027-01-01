@@ -29,6 +29,12 @@ In a test with synthetic audio, files were about 41% smaller when the speed had 
 
 The setting also applies to exports from Preview & Edit.
 
+## WAV instead of FLAC
+
+FLAC is lossless, so it holds exactly the same audio as WAV in a smaller file. If another program has trouble with FLAC, turn on **Enable advanced audio settings**, open **Advanced settings** in the **Audio** tab and set **Synced audio format** to **WAV**. Videos that AutoSync exports still use FLAC.
+
+There's no option to re-encode to Dolby or DTS, because that would lose quality.
+
 ## Setting the episode boundaries yourself
 
 If **Main episode only** or **Keep opening & ending** finds the wrong start or end, enter **Main start** and **Main end** under **Advanced settings**. Both are in seconds of the target video.
@@ -52,6 +58,7 @@ python autosync.py --source dvd.mkv --target bluray.mkv --audio dvd.mkv --refere
 | `--keep-target-op-ed` | Keep the target's opening and ending |
 | `--audio-stream 1` | Use the second source audio track (numbering starts at 0) |
 | `--bit-depth 16` | Write a 16-bit FLAC. Also `24`, or `auto` (default) to match the source. |
+| `--audio-format wav` | Write a WAV instead of a FLAC |
 | `--censored-dub restore` | Restore removed scenes. Also `cut` and `recreate`. |
 | `--analyze-only` | Write the plan and report without exporting |
 | `--render-plan result/plan.json` | Export an existing plan |
