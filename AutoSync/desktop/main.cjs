@@ -4,7 +4,8 @@ const {createAlignmentEditor}=require('./alignment-editor.cjs');
 const {reusablePreviewPlan}=require('./preview-request.cjs');
 const {prepareTemporaryRoot}=require('./temp-directory.cjs');
 const {collect,prepareBatch}=require('./batch.cjs');
-const {app,BrowserWindow,ipcMain,dialog,shell}=require('electron');
+const updates=require('./update.cjs');
+const {app,BrowserWindow,ipcMain,dialog,shell,net}=require('electron');
 const {spawn}=require('node:child_process');
 const fs=require('node:fs');const path=require('node:path');const {pathToFileURL}=require('node:url');
 let win,child=null,lastOutput=null,lastReport=null,lastPlan=null,stopping=false,quitting=false;
@@ -20,6 +21,24 @@ app.whenReady().then(()=>{
  win=new BrowserWindow({width:1240,height:900,minWidth:880,minHeight:660,backgroundColor:'#11151d',title:`AutoSync v${require('../package.json').version}`,webPreferences:{preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true}});
  win.removeMenu();win.loadFile(path.join(__dirname,'index.html'));win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',e=>e.preventDefault());
  win.on('close',e=>{if(child&&!quitting){e.preventDefault();dialog.showMessageBox(win,{type:'question',message:'Stop the running job and close?',detail:'Partial output and temporary files may remain.',buttons:['Keep running','Stop and close'],defaultId:0,cancelId:0}).then(r=>{if(r.response===1){quitting=true;stop();}});}});
+ const appFolder=path.dirname(process.execPath),portable=app.isPackaged&&process.platform==='win32';
+ let update=null;
+ if(portable)setTimeout(()=>updates.cleanUp(appFolder).catch(()=>{}),10000);
+ ipcMain.handle('update-check',async e=>{
+  trusted(e);
+  update=await updates.checkForUpdate(app.getVersion(),(url,options)=>net.fetch(url,options));
+  return {current:update.current,latest:update.latest,newer:update.newer,size:update.asset?.size||0,
+   canInstall:Boolean(portable&&update.asset&&fs.existsSync(path.join(appFolder,updates.UPDATER)))};
+ });
+ ipcMain.handle('update-run',async e=>{
+  trusted(e);
+  if(child||alignmentEditor.isBusy()||alignmentEditor.isExporting())throw Error('Finish or stop the running job first. Updating closes AutoSync.');
+  if(!portable)throw Error('This copy cannot update itself. Download the new version from GitHub.');
+  await updates.startUpdater(appFolder,update);
+  setTimeout(()=>app.quit(),250);
+  return true;
+ });
+ ipcMain.handle('open-release',async e=>{trusted(e);await shell.openExternal(updates.PAGE);});
  ipcMain.handle('open-guide',async e=>{trusted(e);await shell.openExternal('https://github.com/EVA0111/AutoSync/blob/main/docs/Home.md');});
  ipcMain.handle('open-github-profile',async e=>{trusted(e);await shell.openExternal('https://github.com/EVA0111');});
  ipcMain.handle('default-reports-path',e=>{

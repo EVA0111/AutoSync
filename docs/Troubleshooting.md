@@ -11,6 +11,9 @@ Open **Settings → Engine** and click **Check / set up engine**.
 **Episodes are paired wrongly.**
 Click **Match episode numbers**, or fix the order under **Reorder rows**.
 
+**An update doesn't install.**
+The old version is put back, so you can keep working. Make sure AutoSync is in a folder you can write to, such as Documents, and that no other AutoSync window is open. You can always [download the new version](https://github.com/EVA0111/AutoSync/releases/latest) yourself.
+
 **The disk fills up.**
 Choose a drive with more space in **Settings → Folders → Temporary work folder**.
 

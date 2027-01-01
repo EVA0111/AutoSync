@@ -1032,3 +1032,21 @@ Guide ↗
 Ouvrir le guide AutoSync dans le navigateur
 Vous découvrez AutoSync ? Le guide montre votre première synchronisation étape par étape.
 Ouvrir le guide
+Mises à jour
+AutoSync demande à GitHub la dernière version. Rien sur vous ni sur vos fichiers n’est envoyé.
+Rechercher des mises à jour
+Rechercher des mises à jour au démarrage d’AutoSync
+Impossible de rechercher des mises à jour : {0}
+{0} est disponible. Vous avez {1}.
+Vous avez la dernière version ({0}).
+AutoSync {0} est disponible
+Vous avez {0}. Le téléchargement fait {1} Mo.
+AutoSync se ferme, une petite fenêtre installe la mise à jour, puis AutoSync se rouvre. Vos réglages et vos fichiers sont conservés.
+Cette copie ne peut pas se mettre à jour. Téléchargez la nouvelle version depuis GitHub.
+Nouveautés
+Plus tard
+Mettre à jour
+Démarrage du programme de mise à jour…
+Terminez ou arrêtez d’abord la tâche en cours. La mise à jour ferme AutoSync.
+AutoSync ne peut pas écrire dans son propre dossier. Déplacez-le dans un dossier comme Documents, puis réessayez.
+Vérification…

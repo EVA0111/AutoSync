@@ -442,6 +442,6 @@ function createAlignmentEditor(root,python){
   const error=await shell.openPath(path.dirname(project.outputPlan));
   if(error)throw Error(error);
  });
- return {open,analyzeAndOpen,setBitDepth,setAudioFormat,isBusy:()=>Boolean(prepareChild),close(){if(prepareChild)try{prepareChild.kill();}catch{};if(editor&&!editor.isDestroyed())editor.close();}};
+ return {open,analyzeAndOpen,setBitDepth,setAudioFormat,isBusy:()=>Boolean(prepareChild),isExporting:()=>Boolean(exportChild),close(){if(prepareChild)try{prepareChild.kill();}catch{};if(editor&&!editor.isDestroyed())editor.close();}};
 }
 module.exports={createAlignmentEditor};

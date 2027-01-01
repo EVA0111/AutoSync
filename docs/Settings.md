@@ -39,6 +39,16 @@ There's no option to re-encode to Dolby or DTS, because that would lose quality.
 
 If **Main episode only** or **Keep opening & ending** finds the wrong start or end, enter **Main start** and **Main end** under **Advanced settings**. Both are in seconds of the target video.
 
+## Updates
+
+AutoSync checks GitHub for a new version when it starts, and asks before it installs anything. To check yourself, click **Check for updates** under **Updates**. To stop the automatic check, turn off **Check for updates when AutoSync starts**.
+
+When you click **Update now**, AutoSync closes. A small window downloads the new version, checks that the file is the published one, installs it and opens AutoSync again. Your settings, reports and optional AI packages stay. If something goes wrong, the old version is put back.
+
+The app folder keeps its original name, so it may still show an older version number. The version at the top of the window is the correct one.
+
+Your version doesn't have **Updates** in Settings? [Download the latest one](https://github.com/EVA0111/AutoSync/releases/latest) once by hand.
+
 ## Folders
 
 Large temporary files go in **AutoSync Temp** next to the target video and are removed after each run. To use a drive with more space, set **Settings → Folders → Temporary work folder**.

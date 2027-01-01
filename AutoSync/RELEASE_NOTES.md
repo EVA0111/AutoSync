@@ -1,6 +1,6 @@
-AutoSync v1.4.4 matches the bit depth of your source audio automatically, and fixes exports that failed in Preview & Edit.
+AutoSync v1.4.4 can update itself, matches the bit depth of your source audio, and fixes exports that failed in Preview & Edit.
 
-> **Updated build:** this replaces the first v1.4.4 download, published on 1 January 2027 at about 09:40 UTC. If you have that one, download it again to get the Preview & Edit fixes below.
+> **Updated build:** this replaces the first v1.4.4 download, published on 1 January 2027 at about 09:40 UTC. If you have that one, download it again to get everything below.
 
 ## Download
 
@@ -28,6 +28,7 @@ Thanks to [djpain](https://github.com/djpain) for raising this and for the origi
 
 ## Also new
 
+- **Updates from inside the app.** AutoSync tells you when there's a new version and installs it if you say yes. You can also check in **Settings → Updates**, or turn the automatic check off there.
 - **WAV export.** With advanced audio settings on, set **Synced audio format** to **WAV**. It holds the same audio as the FLAC, for programs that have trouble with FLAC.
 - **A link to the guide.** It's always in the top bar, and AutoSync points to it the first time you open the app.
 

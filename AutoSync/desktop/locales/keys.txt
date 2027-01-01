@@ -1032,3 +1032,21 @@ Guide ↗
 Open the AutoSync guide in your browser
 New to AutoSync? The guide shows your first sync step by step.
 Open the guide
+Updates
+AutoSync asks GitHub for the latest version. Nothing about you or your files is sent.
+Check for updates
+Check for updates when AutoSync starts
+Could not check for updates: {0}
+{0} is available. You have {1}.
+You have the latest version ({0}).
+AutoSync {0} is available
+You have {0}. The download is {1} MB.
+AutoSync closes, a small window installs the update, and AutoSync opens again. Your settings and files stay.
+This copy cannot update itself. Download the new version from GitHub.
+What's new
+Later
+Update now
+Starting the updater…
+Finish or stop the running job first. Updating closes AutoSync.
+AutoSync cannot write to its own folder. Move it to a folder such as Documents, then try again.
+Checking…
