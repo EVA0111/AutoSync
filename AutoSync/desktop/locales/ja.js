@@ -546,6 +546,7 @@
 "Go to timestamp": "タイムスタンプへ移動",
 "H.264 preset": "H.264 プリセット",
 "Synced audio bit depth": "同期済み音声のビット深度",
+"Auto (same as source)": "自動（ソースと同じ）",
 "I checked the subtitle pairs and track choices.": "字幕のペアとトラックの選択を確認しました。",
 "Include audio jobs": "音声ジョブを含める",
 "Include subtitle jobs": "字幕ジョブを含める",

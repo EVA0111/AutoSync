@@ -543,6 +543,7 @@ Aller au début
 Aller à l’instant
 Préréglage H.264
 Profondeur de bits de l’audio synchronisé
+Auto (comme la source)
 J’ai vérifié les paires de sous-titres et le choix des pistes.
 Inclure les tâches audio
 Inclure les tâches de sous-titres

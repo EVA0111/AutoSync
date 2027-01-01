@@ -546,6 +546,7 @@
 "Go to timestamp": "Zu Zeitpunkt",
 "H.264 preset": "H.264-Voreinstellung",
 "Synced audio bit depth": "Bittiefe des synchronisierten Tons",
+"Auto (same as source)": "Automatisch (wie die Quelle)",
 "I checked the subtitle pairs and track choices.": "Ich habe Untertitelpaare und Spurwahl geprüft.",
 "Include audio jobs": "Ton-Aufträge einbeziehen",
 "Include subtitle jobs": "Untertitel-Aufträge einbeziehen",

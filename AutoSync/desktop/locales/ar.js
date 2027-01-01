@@ -546,6 +546,7 @@
 "Go to timestamp": "الذهاب إلى وقت",
 "H.264 preset": "إعداد H.264 المسبق",
 "Synced audio bit depth": "عمق البت للصوت المتزامن",
+"Auto (same as source)": "تلقائي (مثل المصدر)",
 "I checked the subtitle pairs and track choices.": "راجعت أزواج الترجمة واختيار المسارات.",
 "Include audio jobs": "تضمين مهام الصوت",
 "Include subtitle jobs": "تضمين مهام الترجمة",

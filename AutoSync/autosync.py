@@ -346,8 +346,17 @@ def write_pcm16(src,dest,chunk=1<<22):
             y[inexact]=np.rint(x[inexact]+noise)
             np.clip(y,-32768,32767).astype('<i2').tofile(g)
 
-def render(plan,out,reference_fallback,allow_uncertain_cuts=False,bit_depth=24):
-    if bit_depth not in (16,24):raise ValueError('Bit depth must be 16 or 24.')
+def source_bit_depth(stream):
+    """16 for an audio stream that decodes to 16 bits or fewer, otherwise 24.
+
+    Lossy codecs that decode to floating point (AAC, AC-3, DTS) have no bit
+    depth of their own and keep the extra precision."""
+    fmt=stream.get('sample_fmt') or ''
+    raw=int(stream.get('bits_per_raw_sample') or 0)
+    return 16 if fmt.startswith(('u8','s16')) or fmt.startswith('s32') and 0<raw<=16 else 24
+
+def render(plan,out,reference_fallback,allow_uncertain_cuts=False,bit_depth='auto'):
+    if bit_depth not in ('auto',16,24):raise ValueError('Bit depth must be auto, 16 or 24.')
     rewinds=source_rewinds(plan.get('segments',[]))
     if rewinds and not allow_uncertain_cuts:
         details=', '.join(
@@ -389,6 +398,8 @@ def render(plan,out,reference_fallback,allow_uncertain_cuts=False,bit_depth=24):
     if any(s['kind']=='verified_gap' for s in plan['segments']) and not ref:raise RuntimeError('Verified pause requires reference audio.')
     streams=audio_streams(audio);ch=int(streams[stream]['channels']);layout=streams[stream].get('channel_layout') or {1:'mono',2:'stereo',6:'5.1'}.get(ch)
     if not layout:raise RuntimeError('Unknown channel layout.')
+    if bit_depth=='auto':
+        bit_depth=source_bit_depth(streams[stream]);say(f'Synced audio: {bit_depth}-bit, chosen from the source audio.')
     output=out/'synced.flac'
     if output.exists():raise RuntimeError('Output already exists. Use a new output folder.')
     with tempfile.TemporaryDirectory(prefix='render_',dir=out,ignore_cleanup_errors=True) as td:
@@ -991,7 +1002,7 @@ def main():
     p.add_argument('--source-crop',default='');p.add_argument('--target-crop',default='')
     p.add_argument('--scene-threshold',type=float,default=.15)
     p.add_argument('--audio-only',action='store_true');p.add_argument('--analyze-only',action='store_true')
-    p.add_argument('--bit-depth',type=int,choices=(16,24),default=24,help='Bit depth of the synced FLAC. 16 makes smaller files and suits 16-bit sources; samples that need rounding are dithered')
+    p.add_argument('--bit-depth',type=lambda x:x if x=='auto' else int(x),choices=('auto',16,24),default='auto',help='Bit depth of the synced FLAC. auto (default) writes 16-bit when the source audio is 16-bit and 24-bit otherwise; at 16, samples that need rounding are dithered')
     p.add_argument('--timing',choices=['picture','audio'],default='picture',help='picture: map target pictures to source pictures (default when both videos are given); audio: legacy cross-soundtrack anchors')
     p.add_argument('--remove-unmatched-video',action='store_true',help='Remove target sections with no source audio and export edited video + FLAC')
     p.add_argument('--censored-dub',choices=('restore','cut','recreate'),help='Source is a censored or re-edited dub: report every scene it removed and either restore it with the original audio or cut it from the video (per scene in Preview & Edit); recreate also cuts them and rebuilds the dub freezes and repeats from the target pictures, so all dub audio is kept')

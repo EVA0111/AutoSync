@@ -543,6 +543,7 @@ Zum Anfang
 Zu Zeitpunkt
 H.264-Voreinstellung
 Bittiefe des synchronisierten Tons
+Automatisch (wie die Quelle)
 Ich habe Untertitelpaare und Spurwahl geprüft.
 Ton-Aufträge einbeziehen
 Untertitel-Aufträge einbeziehen
