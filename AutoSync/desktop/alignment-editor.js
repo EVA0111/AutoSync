@@ -1359,12 +1359,17 @@ function timelineShare(){
  return v>=1?clamp(v/window.innerHeight,.2,TIMELINE_MAX):TIMELINE_DEFAULT;
 }
 function setTimelineHeight(px,save=true){
- const h=clamp(px,150,Math.max(150,Math.round(window.innerHeight*TIMELINE_MAX)));
+ // Never too low for all tracks: the toolbar takes a second row in some languages.
+ const most=Math.max(150,Math.round(window.innerHeight*TIMELINE_MAX));
+ const around=$('timeline-area').offsetHeight-$('timeline-wrap').offsetHeight;
+ const h=clamp(px,clamp(around+RULER+10+26*(4+vtracks.length),150,most),most);
  document.documentElement.style.setProperty('--timeline-h',h+'px');
  if(save)store.set('autosync-editor-timeline',+(h/window.innerHeight).toFixed(4));
  requestAnimationFrame(draw);
 }
-window.addEventListener('resize',()=>setTimelineHeight(timelineShare()*window.innerHeight,false));
+const fitTimeline=()=>setTimelineHeight(timelineShare()*window.innerHeight,false);
+window.addEventListener('resize',fitTimeline);
+new ResizeObserver(fitTimeline).observe(document.querySelector('.nle-toolbar'));
 const splitter=$('splitter');
 splitter.addEventListener('pointerdown',e=>{
  splitter.setPointerCapture(e.pointerId);splitter.classList.add('drag');
