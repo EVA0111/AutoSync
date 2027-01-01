@@ -28,16 +28,16 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 input[type=range]{accent-color:var(--accent-2)}
 kbd{font:10px Consolas,monospace;color:#bcd0e2;margin-left:3px;opacity:.85}
 
-/* Top bar */
-.topbar{display:flex;align-items:center;gap:14px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
-.title{min-width:120px;flex:1 1 120px}.title h1{white-space:nowrap}
-#project-path{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+/* Top bar: wraps to a second row when a language or a small window needs it */
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
+.title{min-width:max-content;flex:1 1 120px}.title h1{white-space:nowrap}
+#project-path{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;width:0;min-width:100%}   /* a long path never widens the title */
 .chips{display:flex;gap:6px}
 .chip{font-size:12px;padding:3px 10px;border-radius:99px;background:#1f2b39;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
 .chip.warn{color:#ffd2ad;border-color:#8a5a33;background:#2d2117}
 .chip.ok{color:#b9ecd9;border-color:#2f7461;background:#14282a}
 .chip.dirty{color:#ffe2a8;border-color:#7d6630;background:#29241a}
-.actions{display:flex;align-items:center;gap:6px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-inline-start:auto}
 .banner{display:flex;align-items:center;gap:10px;padding:7px 14px;background:#2a2417;border-bottom:1px solid #6b5a2c;color:#ffe7b5;flex:none}
 .banner span{flex:1}
 
@@ -68,7 +68,7 @@ kbd{font:10px Consolas,monospace;color:#bcd0e2;margin-left:3px;opacity:.85}
 #review-bar{flex:1;height:5px;border-radius:3px;background:#243142;overflow:hidden}
 #review-bar span{display:block;height:100%;width:0;background:var(--accent-2);transition:width .2s}
 #issue-list{list-style:none;margin:0;padding:0 6px;overflow-y:auto;flex:1;min-height:0}
-#issue-list li{display:grid;grid-template-columns:18px 1fr auto;gap:2px 7px;align-items:start;padding:6px 6px;border-radius:6px;cursor:pointer;border:1px solid transparent}
+#issue-list li{display:grid;grid-template-columns:18px auto minmax(0,1fr);gap:2px 7px;align-items:start;padding:6px 6px;border-radius:6px;cursor:pointer;border:1px solid transparent}
 #issue-list li:hover{background:#1d2836}
 #issue-list li.current{background:#1f3347;border-color:#3f6788}
 #issue-list li .dot{width:10px;height:10px;border-radius:50%;margin-top:3px;background:var(--line-2)}
@@ -77,17 +77,18 @@ kbd{font:10px Consolas,monospace;color:#bcd0e2;margin-left:3px;opacity:.85}
 #issue-list li.insert .dot{background:var(--target)}
 #issue-list li.done .dot{background:transparent;border:2px solid var(--accent-2)}
 #issue-list li .time{font:12px Consolas,monospace;color:#d7e4f1}
-#issue-list li .kind{font-size:11px;color:var(--muted);text-align:right}
+#issue-list li .kind{font-size:11px;color:var(--muted);text-align:end;overflow-wrap:anywhere}
 #issue-list li .why{grid-column:2/4;font-size:11px;color:var(--dim);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #issue-list li.done .time,#issue-list li.done .why{opacity:.55}
 #issue-list li.has-note .kind::after{content:" ✎"}
 #issue-list .empty{color:var(--dim);padding:12px;cursor:default;display:block}
 .panel-foot{display:flex;gap:5px;padding:8px 10px;border-top:1px solid var(--line)}
-.panel-foot button{flex:1;padding:5px 4px}
+.panel-foot button{flex:1;min-width:0;padding:5px 4px;white-space:normal}
 
 /* Stage */
 #stage{grid-area:stage;display:flex;flex-direction:column;min-width:0;min-height:0;padding:8px 10px 6px;gap:6px}
-.stage-bar{display:flex;align-items:center;gap:8px}
+.stage-bar{display:flex;align-items:center;gap:8px}.stage-bar button{flex:none}
+.stage-bar .hint{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hint{font-size:11px;color:var(--dim)}
 #wipe{width:160px}
 .pictures{flex:1;min-height:0;display:grid;gap:8px}
@@ -132,9 +133,10 @@ legend{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--
 .nudge{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .nudge span{font-size:11px;color:var(--muted);flex:1 0 100%}
 .nudge button{padding:4px 6px;font-size:12px;flex:1 1 auto}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .grid2 button,.grid3 button{padding:5px 4px}
+#inspector button{white-space:normal;overflow-wrap:break-word}   /* long labels take two lines */
 .status-row{display:flex;gap:6px;flex-wrap:wrap}
 #clip-range,#clipboard-status{font:11px Consolas,monospace;color:#a8d6c7;padding:3px 6px;background:#101d29;border-radius:5px}
 .small-note{font-size:11px;color:var(--dim);line-height:1.4}
@@ -175,7 +177,10 @@ dialog form{display:flex;justify-content:flex-end;margin-top:12px}
 dialog .small-note{margin-top:12px}
 
 @media (max-width:1280px){#workspace{--left:230px;--right:270px}.legend{display:none}}
-@media (max-width:1050px){#workspace{--left:200px;--right:250px}}
+@media (max-width:1050px){#workspace{--left:200px;--right:250px}
+ .stage-bar{flex-wrap:wrap}.stage-bar .hint{display:none}
+ #issue-list li .kind{grid-column:2/4;text-align:start}
+ .panel-foot{padding:8px 6px;gap:4px}.panel-foot button{flex:1 1 auto;font-size:12px;padding:5px 3px}}
 
 .censor-actions{display:flex;flex-direction:column;gap:5px;padding:8px 10px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 .censor-actions .segmented button.on{background:#5a2d2a;color:#fff}
@@ -200,6 +205,7 @@ dialog .small-note{margin-top:12px}
 #ripple-delete{margin-top:6px;width:100%}
 
 /* Right-to-left languages: time and pictures still run left to right. */
+[dir=rtl] #project-path{direction:ltr;text-align:right}
 [dir=rtl] canvas,[dir=rtl] #timeline-area,[dir=rtl] .transport,[dir=rtl] #pictures,[dir=rtl] .ltr,[dir=rtl] input[type=number],[dir=rtl] output{direction:ltr}
 .ui-language{max-width:150px}
 /* Review filters: the row lives inside its pane and wraps when the panel is narrow. */
