@@ -343,7 +343,7 @@
 "Save your edits before exporting.": "احفظ تعديلاتك قبل التصدير.",
 "Exporting…\n": "جارٍ التصدير…\n",
 "Exporting corrected audio and any required video edits…": "جارٍ تصدير الصوت المصحَّح وأي تعديلات فيديو لازمة…",
-"Export failed. See the export log.": "فشل التصدير. راجع سجل التصدير.",
+"Export failed. See the export log. To use another folder, click Save As… again.": "فشل التصدير. راجع سجل التصدير. لاستخدام مجلد آخر، انقر على «حفظ باسم…» مرة أخرى.",
 "Source at 50 % over the target": "المصدر بنسبة 50 % فوق الهدف",
 "Matching pictures go dark. Edges that jump with motion mean the timing is off; steady outlines are framing differences": "الصور المتطابقة تصبح داكنة. الحواف التي تقفز مع الحركة تعني توقيتًا خاطئًا؛ الخطوط الثابتة فروق في التأطير",
 "Source left of the line · target right": "المصدر يسار الخط · الهدف يمينه",
@@ -1027,5 +1027,7 @@
 "Preview & Edit: reading the audio (1 of 4)…": "المعاينة والتحرير: قراءة الصوت (1 من 4)…",
 "Preview & Edit: decoding the pictures (2 of 4)…": "المعاينة والتحرير: فك ترميز الصور (2 من 4)…",
 "Preview & Edit: matching the pictures (3 of 4)…": "المعاينة والتحرير: مطابقة الصور (3 من 4)…",
-"Preview & Edit: opening the editor (4 of 4)…": "المعاينة والتحرير: فتح المحرر (4 من 4)…"
+"Preview & Edit: opening the editor (4 of 4)…": "المعاينة والتحرير: فتح المحرر (4 من 4)…",
+"Source audio ends": "ينتهي صوت المصدر",
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "ينتهي صوت المصدر قبل نهاية هذا المقطع بمقدار {0} ث. يبقى الباقي صامتًا ما لم تستخدم صوت الهدف هناك."
 };

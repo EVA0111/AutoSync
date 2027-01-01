@@ -343,7 +343,7 @@
 "Save your edits before exporting.": "导出前请先保存编辑。",
 "Exporting…\n": "正在导出…\n",
 "Exporting corrected audio and any required video edits…": "正在导出修正后的音频及所需的视频编辑…",
-"Export failed. See the export log.": "导出失败。请查看导出日志。",
+"Export failed. See the export log. To use another folder, click Save As… again.": "导出失败。请查看导出日志。若要使用其他文件夹，请再次点击“另存为…”。",
 "Source at 50 % over the target": "源以 50 % 叠加在目标上",
 "Matching pictures go dark. Edges that jump with motion mean the timing is off; steady outlines are framing differences": "匹配的画面会变暗。随运动跳动的边缘表示时间不对；静止的轮廓是构图差异",
 "Source left of the line · target right": "线左侧为源 · 右侧为目标",
@@ -1027,5 +1027,7 @@
 "Preview & Edit: reading the audio (1 of 4)…": "预览与编辑：正在读取音频（第 1 步，共 4 步）…",
 "Preview & Edit: decoding the pictures (2 of 4)…": "预览与编辑：正在解码画面（第 2 步，共 4 步）…",
 "Preview & Edit: matching the pictures (3 of 4)…": "预览与编辑：正在匹配画面（第 3 步，共 4 步）…",
-"Preview & Edit: opening the editor (4 of 4)…": "预览与编辑：正在打开编辑器（第 4 步，共 4 步）…"
+"Preview & Edit: opening the editor (4 of 4)…": "预览与编辑：正在打开编辑器（第 4 步，共 4 步）…",
+"Source audio ends": "源音频结束",
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "源音频比此片段早 {0} 秒结束。除非在该处使用目标音频，否则其余部分为静音。"
 };

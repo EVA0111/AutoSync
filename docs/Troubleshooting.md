@@ -45,7 +45,16 @@ A join would play some audio twice, so AutoSync stopped. Open the pair in Previe
 **"Source-only cut positions are unresolved"**
 AutoSync knows something was cut but not exactly where. Find the point in Preview & Edit and place the join by ear.
 
+**"Decoded audio ends too early … no padding was added"**
+In v1.4.4 and earlier, this stops an export when a clip runs past the end of the source audio, for example because the dub stops before the credits do. Select that clip, move the playhead to where the source stops and click **Trim end**, so the target's own audio plays from there. Later versions export the clip and leave the rest silent.
+
+**An export from Preview & Edit fails when the folder or file names have accents.**
+This is fixed after v1.4.4. Until then, save to a folder with plain letters and keep the videos in one too.
+
 ## In Preview & Edit
+
+**The target's audio is quieter than the dub.**
+Select that clip, raise its **Gain** and click **Apply volume**. This is common when the target is 5.1 and the dub is stereo.
 
 **The video doesn't play at first.**
 Some formats can't be played directly. AutoSync makes a preview copy in the background, so give it a moment.

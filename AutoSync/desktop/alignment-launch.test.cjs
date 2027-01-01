@@ -15,7 +15,8 @@ test('Preview & Edit auto-analyzes selected source/target and saves edits in an 
  fs.writeFileSync(source,'source file remains unchanged');
  fs.writeFileSync(target,'target file remains unchanged');
  const editorHandlers=new Map();
- const windows=[],exportArgs=[];
+ const windows=[],exportArgs=[],saveDialogs=[];
+ let saveName='My Corrected Audio.json',exportCode=0;
  let filePickerCount=0,folderPickerCount=0;
  class FakeWindow extends EventEmitter {
   constructor(){
@@ -40,7 +41,7 @@ test('Preview & Edit auto-analyzes selected source/target and saves edits in an 
     folderPickerCount++;
     return {canceled:false,filePaths:[temp]};
    },
-   showSaveDialog:async()=>({canceled:false,filePath:path.join(temp,'My Corrected Audio.json')})
+   showSaveDialog:async(_w,opts)=>{saveDialogs.push(opts.defaultPath);return {canceled:false,filePath:path.join(temp,saveName)};}
   },
   ipcMain:{handle:(name,handler)=>{editorHandlers.set(name,handler);}},
   shell:{openPath:async()=>''}
@@ -53,7 +54,7 @@ test('Preview & Edit auto-analyzes selected source/target and saves edits in an 
    return {...original,spawn:(_bin,args)=>{
     const child=new EventEmitter();
     child.stdout=new PassThrough();child.stderr=new PassThrough();
-    if(args.includes('--render-plan')){exportArgs.push(args);process.nextTick(()=>child.emit('close',0));return child;}
+    if(args.includes('--render-plan')){exportArgs.push(args);process.nextTick(()=>child.emit('close',exportCode));return child;}
     child.stdin={on:()=>{},end:raw=>{
      const request=JSON.parse(raw);
      assert.equal(request.task,'Single episode');
@@ -107,6 +108,18 @@ test('Preview & Edit auto-analyzes selected source/target and saves edits in an 
    instance.setBitDepth(chosen);await editorHandlers.get('align-export')(event);
    const args=exportArgs.at(-1);assert.equal(args[args.indexOf('--bit-depth')+1],expected);
   }
+  // Saves are suggested beside the analysis and earlier outputs, never nested inside them.
+  assert.equal(path.dirname(saveDialogs[0]),temp);
+  const edit=[{kind:'audio',target_start:0,target_end:2,source_start:.12,speed:1}];
+  saveName='Ep. 1 (5.1). .json';
+  assert.equal(await save(event,edit),path.join(temp,'Ep. 1 (5.1)','plan.json'),'Windows cannot open folders ending in a dot or space');
+  assert.equal(path.dirname(saveDialogs[1]),temp);
+  // Saving again keeps the folder until an export fails; then another one can be chosen.
+  await save(event,edit);assert.equal(saveDialogs.length,2);
+  exportCode=1;await editorHandlers.get('align-export')(event);
+  saveName='Second try.json';
+  assert.equal(await save(event,edit),path.join(temp,'Second try','plan.json'));
+  assert.equal(saveDialogs.length,3);
   assert.equal(fs.readFileSync(source,'utf8'),'source file remains unchanged');
   assert.equal(fs.readFileSync(target,'utf8'),'target file remains unchanged');
   instance.close();

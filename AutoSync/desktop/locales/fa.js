@@ -343,7 +343,7 @@
 "Save your edits before exporting.": "پیش از خروجی، ویرایش‌ها را ذخیره کنید.",
 "Exporting…\n": "در حال خروجی…\n",
 "Exporting corrected audio and any required video edits…": "در حال خروجی صدای اصلاح‌شده و ویرایش‌های لازم ویدیو…",
-"Export failed. See the export log.": "خروجی ناموفق بود. گزارش خروجی را ببینید.",
+"Export failed. See the export log. To use another folder, click Save As… again.": "خروجی گرفتن ناموفق بود. گزارش خروجی را ببینید. برای استفاده از پوشه‌ای دیگر، دوباره روی «ذخیره با نام…» کلیک کنید.",
 "Source at 50 % over the target": "مبدأ با ۵۰٪ روی مقصد",
 "Matching pictures go dark. Edges that jump with motion mean the timing is off; steady outlines are framing differences": "تصاویر یکسان تاریک می‌شوند. لبه‌هایی که با حرکت می‌پرند یعنی زمان‌بندی اشتباه است؛ خطوط ثابت تفاوت کادربندی‌اند",
 "Source left of the line · target right": "مبدأ چپ خط · مقصد راست",
@@ -1027,5 +1027,7 @@
 "Preview & Edit: reading the audio (1 of 4)…": "پیش‌نمایش و ویرایش: خواندن صدا (۱ از ۴)…",
 "Preview & Edit: decoding the pictures (2 of 4)…": "پیش‌نمایش و ویرایش: رمزگشایی تصاویر (۲ از ۴)…",
 "Preview & Edit: matching the pictures (3 of 4)…": "پیش‌نمایش و ویرایش: تطبیق تصاویر (۳ از ۴)…",
-"Preview & Edit: opening the editor (4 of 4)…": "پیش‌نمایش و ویرایش: باز کردن ویرایشگر (۴ از ۴)…"
+"Preview & Edit: opening the editor (4 of 4)…": "پیش‌نمایش و ویرایش: باز کردن ویرایشگر (۴ از ۴)…",
+"Source audio ends": "صدای منبع تمام می‌شود",
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "صدای منبع {0} ثانیه پیش از پایان این کلیپ تمام می‌شود. بقیه بی‌صداست، مگر اینکه آنجا از صدای مقصد استفاده کنید."
 };

@@ -343,7 +343,7 @@
 "Save your edits before exporting.": "Enregistrez vos modifications avant d’exporter.",
 "Exporting…\n": "Export en cours…\n",
 "Exporting corrected audio and any required video edits…": "Export de l’audio corrigé et des montages vidéo nécessaires…",
-"Export failed. See the export log.": "Échec de l’export. Voir le journal d’export.",
+"Export failed. See the export log. To use another folder, click Save As… again.": "Échec de l’export. Consultez le journal d’export. Pour utiliser un autre dossier, cliquez à nouveau sur Enregistrer sous…",
 "Source at 50 % over the target": "Source à 50 % sur la cible",
 "Matching pictures go dark. Edges that jump with motion mean the timing is off; steady outlines are framing differences": "Les images identiques deviennent sombres. Des contours qui sautent avec le mouvement indiquent un mauvais timing ; des contours stables sont des différences de cadrage",
 "Source left of the line · target right": "Source à gauche de la ligne · cible à droite",
@@ -1027,5 +1027,7 @@
 "Preview & Edit: reading the audio (1 of 4)…": "Aperçu & Montage : lecture de l’audio (1 sur 4)…",
 "Preview & Edit: decoding the pictures (2 of 4)…": "Aperçu & Montage : décodage des images (2 sur 4)…",
 "Preview & Edit: matching the pictures (3 of 4)…": "Aperçu & Montage : correspondance des images (3 sur 4)…",
-"Preview & Edit: opening the editor (4 of 4)…": "Aperçu & Montage : ouverture de l’éditeur (4 sur 4)…"
+"Preview & Edit: opening the editor (4 of 4)…": "Aperçu & Montage : ouverture de l’éditeur (4 sur 4)…",
+"Source audio ends": "Fin de l’audio source",
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "L’audio source se termine {0} s avant ce clip. Le reste est silencieux, sauf si vous y utilisez l’audio cible."
 };

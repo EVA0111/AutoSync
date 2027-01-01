@@ -372,9 +372,12 @@ function createAlignmentEditor(root,python){
   for(const s of revised)if(s.kind==='media')importedFile(s.media);
   // Save As can choose any drive, directory and name. Its filename stem becomes
   // the new output folder, so rendered media never overwrites another episode.
-  if(!project.outputPlan||project.exported){
-   const defaultDirectory=path.dirname(project.outputPlan||project.file);
-   const suggested='AutoSync_Edited_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+  if(!project.outputPlan||project.exported||project.failed){
+   // plan.json sits in a folder of its own: suggest a place beside that folder,
+   // so repeated saves do not nest deeper and deeper.
+   const last=project.outputPlan||project.file,own=path.dirname(last);
+   const defaultDirectory=path.basename(last)==='plan.json'?path.dirname(own):own;
+   const suggested='AutoSync_Edited_'+new Date().toISOString().slice(0,19).replace(/:/g,'-')+'.json';
    const pick=await dialog.showSaveDialog(editor,{
     title:'Choose edited output name and location (any drive or folder)',
     defaultPath:path.join(defaultDirectory,suggested),
@@ -383,13 +386,14 @@ function createAlignmentEditor(root,python){
    });
    if(pick.canceled||!pick.filePath)return null;
    const selected=path.resolve(pick.filePath);
-   const name=path.parse(selected).name;
-   if(!name||name==='.'||name==='..')throw Error('Choose a valid output folder name.');
+   // Windows cannot open a folder whose name ends in a dot or a space.
+   const name=path.basename(selected).replace(/\.json$/i,'').replace(/[. ]+$/,'');
+   if(!name)throw Error('Choose a valid output folder name.');
    const folder=path.join(path.dirname(selected),name);
    if(fs.existsSync(folder))throw Error('An output folder already exists here. Choose another name: '+folder);
    await fs.promises.mkdir(folder,{recursive:false});
    project.outputPlan=path.join(folder,'plan.json');
-   project.exported=false;
+   project.exported=false;project.failed=false;
   }
   const value={...project.plan,segments:revised,source_cuts:[],editor_revision:1,editor_origin_plan:project.file};
   // Markers (output seconds) and review notes travel with the edited plan.
@@ -428,7 +432,7 @@ function createAlignmentEditor(root,python){
    child.stdout.on('data',x=>{const s=x.toString();tail=(tail+s).slice(-2000);send('export-log',s);});
    child.stderr.on('data',x=>{const s=x.toString();tail=(tail+s).slice(-2000);send('export-log',s);});
    child.on('error',e=>{tail+='\n'+e.message;});
-   child.on('close',code=>{exportChild=null;if(project){project.exporting=false;if(code===0)project.exported=true;}send('export-done',{code,folder:path.dirname(project?.outputPlan||''),log:tail});resolve({code,folder:path.dirname(project?.outputPlan||'')});});
+   child.on('close',code=>{exportChild=null;if(project){project.exporting=false;project.exported=code===0;project.failed=code!==0;}send('export-done',{code,folder:path.dirname(project?.outputPlan||''),log:tail});resolve({code,folder:path.dirname(project?.outputPlan||'')});});
   });
  });
  ipcMain.handle('align-open-folder',async e=>{

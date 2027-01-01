@@ -346,6 +346,13 @@ def write_pcm16(src,dest,chunk=1<<22):
             y[inexact]=np.rint(x[inexact]+noise)
             np.clip(y,-32768,32767).astype('<i2').tofile(g)
 
+def extended_path(path,system=os.name):
+    """Windows refuses paths over 259 characters unless they carry this prefix.
+    Applied early enough to leave room for the files written inside the folder."""
+    path=str(path)
+    if system!='nt' or len(path)<150 or path.startswith('\\\\?\\'):return path
+    return '\\\\?\\UNC\\'+path[2:] if path.startswith('\\\\') else '\\\\?\\'+path
+
 def source_bit_depth(stream):
     """16 for an audio stream that decodes to 16 bits or fewer, otherwise 24.
 
@@ -443,7 +450,14 @@ def render(plan,out,reference_fallback,allow_uncertain_cuts=False,bit_depth='aut
             if dur<=0:raise RuntimeError('Invalid segment duration.')
             n=samples[i];hl=half[i];hr=half[i+1] if i+1<len(segs) else 0;N=hl+n+hr
             path,track,ss,sp=where(s)
-            if s['kind']=='media' and track is None:
+            # A clip placed by hand in Preview & Edit may outlast the source audio
+            # (a dub that stops before the credits do): it is silent from there on.
+            # Automatic plans still refuse, because there it means a wrong match.
+            short_by=0.
+            if s['kind']=='audio' and plan.get('editor_revision'):
+                short_by=max(0.,ss+dur*sp-pcm.length(path,track))
+                if short_by>.001:say(f'Source audio ends {min(dur,short_by/sp):.2f}s before the clip at {start:.2f}s does; the rest is silent.')
+            if s['kind']=='media' and track is None or short_by>=dur*sp-.001:
                 fixed=np.zeros((N,ch),np.float32)
             else:
                 # A target whose audio starts a little after its picture (stream start
@@ -468,7 +482,9 @@ def render(plan,out,reference_fallback,allow_uncertain_cuts=False,bit_depth='aut
                 if s['kind']!='audio':
                     have=pcm.length(path,track)-ss
                     if 0<have<dur and dur-have<=5.:tail=round((dur-have)*48000);dur=have
-                pcm.cut(path,track,ss-pre,dur*sp+pre+post,raw)
+                pcm.cut(path,track,ss-pre,dur*sp+pre+post-short_by,raw)
+                if short_by:
+                    with raw.open('ab') as f:f.write(bytes(round(short_by*48000)*ch*4))
                 if tail:
                     with raw.open('ab') as f:f.write(bytes(tail*ch*4))
                     dur+=tail/48000
@@ -1020,7 +1036,7 @@ def main():
     if (args.main_start is not None or args.main_end is not None) and not (args.main_only or args.keep_target_op_ed):p.error('--main-start/--main-end require --main-only or --keep-target-op-ed')
     vc.binary('ffmpeg');vc.binary('ffprobe')
     if args.render_plan:
-        path=Path(args.render_plan).resolve();plan=json.loads(path.read_text())
+        path=Path(extended_path(Path(args.render_plan).resolve()));plan=json.loads(path.read_text(encoding='utf-8'))
         if args.remove_unmatched_video:
             from video_edits import remove_missing
             plan=remove_missing(plan)

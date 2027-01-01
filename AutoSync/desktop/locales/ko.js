@@ -343,7 +343,7 @@
 "Save your edits before exporting.": "내보내기 전에 편집을 저장하세요.",
 "Exporting…\n": "내보내는 중…\n",
 "Exporting corrected audio and any required video edits…": "보정된 오디오와 필요한 영상 편집을 내보내는 중…",
-"Export failed. See the export log.": "내보내기에 실패했습니다. 내보내기 로그를 확인하세요.",
+"Export failed. See the export log. To use another folder, click Save As… again.": "내보내기에 실패했습니다. 내보내기 로그를 확인하세요. 다른 폴더를 사용하려면 다른 이름으로 저장…을 다시 클릭하세요.",
 "Source at 50 % over the target": "소스를 대상 위에 50 %로",
 "Matching pictures go dark. Edges that jump with motion mean the timing is off; steady outlines are framing differences": "일치하는 화면은 어두워집니다. 움직임에 따라 튀는 윤곽은 타이밍이 어긋난 것이고, 고정된 윤곽은 프레이밍 차이입니다",
 "Source left of the line · target right": "선의 왼쪽이 소스 · 오른쪽이 대상",
@@ -1027,5 +1027,7 @@
 "Preview & Edit: reading the audio (1 of 4)…": "미리보기 및 편집: 오디오 읽는 중 (4단계 중 1)…",
 "Preview & Edit: decoding the pictures (2 of 4)…": "미리보기 및 편집: 영상 디코딩 중 (4단계 중 2)…",
 "Preview & Edit: matching the pictures (3 of 4)…": "미리보기 및 편집: 영상 맞추는 중 (4단계 중 3)…",
-"Preview & Edit: opening the editor (4 of 4)…": "미리보기 및 편집: 편집기 여는 중 (4단계 중 4)…"
+"Preview & Edit: opening the editor (4 of 4)…": "미리보기 및 편집: 편집기 여는 중 (4단계 중 4)…",
+"Source audio ends": "소스 오디오 끝",
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "소스 오디오가 이 클립보다 {0}초 먼저 끝납니다. 그 부분에 대상 오디오를 사용하지 않으면 나머지는 무음입니다."
 };

@@ -343,7 +343,7 @@
 "Save your edits before exporting.": "निर्यात से पहले अपने संपादन सहेजें।",
 "Exporting…\n": "निर्यात हो रहा है…\n",
 "Exporting corrected audio and any required video edits…": "सुधारा गया ऑडियो और ज़रूरी वीडियो संपादन निर्यात हो रहे हैं…",
-"Export failed. See the export log.": "निर्यात विफल। निर्यात लॉग देखें।",
+"Export failed. See the export log. To use another folder, click Save As… again.": "एक्सपोर्ट विफल रहा। एक्सपोर्ट लॉग देखें। दूसरा फ़ोल्डर इस्तेमाल करने के लिए फिर से इस रूप में सहेजें… पर क्लिक करें।",
 "Source at 50 % over the target": "लक्ष्य के ऊपर 50 % पर स्रोत",
 "Matching pictures go dark. Edges that jump with motion mean the timing is off; steady outlines are framing differences": "मिलते चित्र अंधेरे हो जाते हैं। गति के साथ उछलते किनारे गलत टाइमिंग बताते हैं; स्थिर रेखाएँ फ़्रेमिंग का अंतर हैं",
 "Source left of the line · target right": "रेखा के बाएँ स्रोत · दाएँ लक्ष्य",
@@ -1027,5 +1027,7 @@
 "Preview & Edit: reading the audio (1 of 4)…": "पूर्वावलोकन और संपादन: ऑडियो पढ़ा जा रहा है (4 में से 1)…",
 "Preview & Edit: decoding the pictures (2 of 4)…": "पूर्वावलोकन और संपादन: चित्र डिकोड हो रहे हैं (4 में से 2)…",
 "Preview & Edit: matching the pictures (3 of 4)…": "पूर्वावलोकन और संपादन: चित्रों का मिलान हो रहा है (4 में से 3)…",
-"Preview & Edit: opening the editor (4 of 4)…": "पूर्वावलोकन और संपादन: संपादक खुल रहा है (4 में से 4)…"
+"Preview & Edit: opening the editor (4 of 4)…": "पूर्वावलोकन और संपादन: संपादक खुल रहा है (4 में से 4)…",
+"Source audio ends": "स्रोत ऑडियो समाप्त",
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "स्रोत ऑडियो इस क्लिप से {0} से. पहले समाप्त हो जाता है। बाकी हिस्सा मौन रहेगा, जब तक आप वहाँ लक्ष्य ऑडियो इस्तेमाल न करें।"
 };

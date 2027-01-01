@@ -343,7 +343,7 @@
 "Save your edits before exporting.": "Änderungen vor dem Export speichern.",
 "Exporting…\n": "Wird exportiert…\n",
 "Exporting corrected audio and any required video edits…": "Korrigierter Ton und nötige Videobearbeitungen werden exportiert…",
-"Export failed. See the export log.": "Export fehlgeschlagen. Siehe Exportprotokoll.",
+"Export failed. See the export log. To use another folder, click Save As… again.": "Export fehlgeschlagen. Siehe Exportprotokoll. Für einen anderen Ordner erneut auf „Speichern unter…“ klicken.",
 "Source at 50 % over the target": "Quelle zu 50 % über dem Ziel",
 "Matching pictures go dark. Edges that jump with motion mean the timing is off; steady outlines are framing differences": "Übereinstimmende Bilder werden dunkel. Kanten, die mit der Bewegung springen, bedeuten falsches Timing; ruhige Umrisse sind Unterschiede im Bildausschnitt",
 "Source left of the line · target right": "Quelle links der Linie · Ziel rechts",
@@ -1027,5 +1027,7 @@
 "Preview & Edit: reading the audio (1 of 4)…": "Vorschau & Bearbeiten: Audio wird gelesen (1 von 4)…",
 "Preview & Edit: decoding the pictures (2 of 4)…": "Vorschau & Bearbeiten: Bilder werden dekodiert (2 von 4)…",
 "Preview & Edit: matching the pictures (3 of 4)…": "Vorschau & Bearbeiten: Bilder werden abgeglichen (3 von 4)…",
-"Preview & Edit: opening the editor (4 of 4)…": "Vorschau & Bearbeiten: Editor wird geöffnet (4 von 4)…"
+"Preview & Edit: opening the editor (4 of 4)…": "Vorschau & Bearbeiten: Editor wird geöffnet (4 von 4)…",
+"Source audio ends": "Quellton endet",
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "Der Quellton endet {0} s vor diesem Clip. Der Rest bleibt stumm, sofern dort nicht der Ziel-Ton verwendet wird."
 };

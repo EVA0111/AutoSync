@@ -343,7 +343,7 @@
 "Save your edits before exporting.": "書き出す前に編集を保存してください。",
 "Exporting…\n": "書き出し中…\n",
 "Exporting corrected audio and any required video edits…": "補正した音声と必要な映像編集を書き出しています…",
-"Export failed. See the export log.": "書き出しに失敗しました。書き出しログを確認してください。",
+"Export failed. See the export log. To use another folder, click Save As… again.": "書き出しに失敗しました。書き出しログを確認してください。別のフォルダーを使うには、もう一度「名前を付けて保存…」をクリックしてください。",
 "Source at 50 % over the target": "ソースをターゲットに 50 % で重ねる",
 "Matching pictures go dark. Edges that jump with motion mean the timing is off; steady outlines are framing differences": "一致する映像は暗くなります。動きに合わせて跳ねる輪郭はタイミングのずれ、動かない輪郭は画角の違いです",
 "Source left of the line · target right": "線の左がソース · 右がターゲット",
@@ -1027,5 +1027,7 @@
 "Preview & Edit: reading the audio (1 of 4)…": "プレビューと編集：音声を読み込み中（4 中 1）…",
 "Preview & Edit: decoding the pictures (2 of 4)…": "プレビューと編集：映像をデコード中（4 中 2）…",
 "Preview & Edit: matching the pictures (3 of 4)…": "プレビューと編集：映像を照合中（4 中 3）…",
-"Preview & Edit: opening the editor (4 of 4)…": "プレビューと編集：エディターを開いています（4 中 4）…"
+"Preview & Edit: opening the editor (4 of 4)…": "プレビューと編集：エディターを開いています（4 中 4）…",
+"Source audio ends": "ソース音声の終わり",
+"The source audio ends {0} s before this clip does. The rest is silent unless you use target audio there.": "ソース音声はこのクリップより {0} 秒早く終わります。ターゲット音声を使わない限り、残りは無音になります。"
 };
