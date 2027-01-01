@@ -22,7 +22,7 @@ function tempo(rate){
  out.push('atempo='+r.toFixed(6));return out.join(',');
 }
 function createAlignmentEditor(root,python){
- let editor=null,project=null,exportChild=null,prepareChild=null,lastPrepared=null,exportBitDepth='auto';
+ let editor=null,project=null,exportChild=null,prepareChild=null,lastPrepared=null,exportBitDepth='auto',exportFormat='flac';
  let proxyChildren=new Set();
  const html=path.join(__dirname,'alignment-editor.html');
  const page=pathToFileURL(html).href;
@@ -90,6 +90,7 @@ function createAlignmentEditor(root,python){
   if(editor&&!editor.isDestroyed())editor.webContents.send('alignment-event',{kind,payload});
  }
  function setBitDepth(value){exportBitDepth=['16','24'].includes(String(value))?String(value):'auto';}
+ function setAudioFormat(value){exportFormat=value==='wav'?'wav':'flac';}
  async function open(parent,knownPlan=null){
   if(editor&&!editor.isDestroyed()){editor.focus();return true;}
   let file=knownPlan;
@@ -130,7 +131,7 @@ function createAlignmentEditor(root,python){
   for(const field of ['source','target']){
    if(typeof values[field]!=='string'||!path.isAbsolute(values[field])||!fs.existsSync(values[field]))throw Error('Choose a valid '+field+' video.');
   }
-  const key=JSON.stringify({...values,bit_depth:undefined});   // export only: no new analysis needed
+  const key=JSON.stringify({...values,bit_depth:undefined,audio_format:undefined});   // export only: no new analysis needed
   if(lastPrepared?.key===key&&fs.existsSync(lastPrepared.file))return open(parent,lastPrepared.file);
   const location=typeof preferredDirectory==='string'&&path.isAbsolute(preferredDirectory)&&fs.existsSync(preferredDirectory)?preferredDirectory:path.dirname(values.target);
   const selected=await dialog.showOpenDialog(parent,{
@@ -372,9 +373,12 @@ function createAlignmentEditor(root,python){
   for(const s of revised)if(s.kind==='media')importedFile(s.media);
   // Save As can choose any drive, directory and name. Its filename stem becomes
   // the new output folder, so rendered media never overwrites another episode.
-  if(!project.outputPlan||project.exported){
-   const defaultDirectory=path.dirname(project.outputPlan||project.file);
-   const suggested='AutoSync_Edited_'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+  if(!project.outputPlan||project.exported||project.failed){
+   // plan.json sits in a folder of its own: suggest a place beside that folder,
+   // so repeated saves do not nest deeper and deeper.
+   const last=project.outputPlan||project.file,own=path.dirname(last);
+   const defaultDirectory=path.basename(last)==='plan.json'?path.dirname(own):own;
+   const suggested='AutoSync_Edited_'+new Date().toISOString().slice(0,19).replace(/:/g,'-')+'.json';
    const pick=await dialog.showSaveDialog(editor,{
     title:'Choose edited output name and location (any drive or folder)',
     defaultPath:path.join(defaultDirectory,suggested),
@@ -383,13 +387,14 @@ function createAlignmentEditor(root,python){
    });
    if(pick.canceled||!pick.filePath)return null;
    const selected=path.resolve(pick.filePath);
-   const name=path.parse(selected).name;
-   if(!name||name==='.'||name==='..')throw Error('Choose a valid output folder name.');
+   // Windows cannot open a folder whose name ends in a dot or a space.
+   const name=path.basename(selected).replace(/\.json$/i,'').replace(/[. ]+$/,'');
+   if(!name)throw Error('Choose a valid output folder name.');
    const folder=path.join(path.dirname(selected),name);
    if(fs.existsSync(folder))throw Error('An output folder already exists here. Choose another name: '+folder);
    await fs.promises.mkdir(folder,{recursive:false});
    project.outputPlan=path.join(folder,'plan.json');
-   project.exported=false;
+   project.exported=false;project.failed=false;
   }
   const value={...project.plan,segments:revised,source_cuts:[],editor_revision:1,editor_origin_plan:project.file};
   // Markers (output seconds) and review notes travel with the edited plan.
@@ -423,12 +428,12 @@ function createAlignmentEditor(root,python){
   const [bin,prefix]=python();
   return new Promise((resolve)=>{
    let tail='';
-   exportChild=spawn(bin,[...prefix,'-u',path.join(root,'autosync.py'),'--render-plan',project.outputPlan,'--reference-fallback','--allow-uncertain-cuts','--bit-depth',exportBitDepth],{cwd:root,env:{...process.env,PYTHONIOENCODING:'utf-8',PYTHONUNBUFFERED:'1'},windowsHide:true});
+   exportChild=spawn(bin,[...prefix,'-u',path.join(root,'autosync.py'),'--render-plan',project.outputPlan,'--reference-fallback','--allow-uncertain-cuts','--bit-depth',exportBitDepth,'--audio-format',exportFormat],{cwd:root,env:{...process.env,PYTHONIOENCODING:'utf-8',PYTHONUNBUFFERED:'1'},windowsHide:true});
    const child=exportChild;
    child.stdout.on('data',x=>{const s=x.toString();tail=(tail+s).slice(-2000);send('export-log',s);});
    child.stderr.on('data',x=>{const s=x.toString();tail=(tail+s).slice(-2000);send('export-log',s);});
    child.on('error',e=>{tail+='\n'+e.message;});
-   child.on('close',code=>{exportChild=null;if(project){project.exporting=false;if(code===0)project.exported=true;}send('export-done',{code,folder:path.dirname(project?.outputPlan||''),log:tail});resolve({code,folder:path.dirname(project?.outputPlan||'')});});
+   child.on('close',code=>{exportChild=null;if(project){project.exporting=false;project.exported=code===0;project.failed=code!==0;}send('export-done',{code,folder:path.dirname(project?.outputPlan||''),log:tail});resolve({code,folder:path.dirname(project?.outputPlan||'')});});
   });
  });
  ipcMain.handle('align-open-folder',async e=>{
@@ -437,6 +442,6 @@ function createAlignmentEditor(root,python){
   const error=await shell.openPath(path.dirname(project.outputPlan));
   if(error)throw Error(error);
  });
- return {open,analyzeAndOpen,setBitDepth,isBusy:()=>Boolean(prepareChild),close(){if(prepareChild)try{prepareChild.kill();}catch{};if(editor&&!editor.isDestroyed())editor.close();}};
+ return {open,analyzeAndOpen,setBitDepth,setAudioFormat,isBusy:()=>Boolean(prepareChild),isExporting:()=>Boolean(exportChild),close(){if(prepareChild)try{prepareChild.kill();}catch{};if(editor&&!editor.isDestroyed())editor.close();}};
 }
 module.exports={createAlignmentEditor};

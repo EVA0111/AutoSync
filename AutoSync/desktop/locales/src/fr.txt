@@ -340,7 +340,7 @@ Journal d’export ▾
 Enregistrez vos modifications avant d’exporter.
 Export en cours…\n
 Export de l’audio corrigé et des montages vidéo nécessaires…
-Échec de l’export. Voir le journal d’export.
+Échec de l’export. Consultez le journal d’export. Pour utiliser un autre dossier, cliquez à nouveau sur Enregistrer sous…
 Source à 50 % sur la cible
 Les images identiques deviennent sombres. Des contours qui sautent avec le mouvement indiquent un mauvais timing ; des contours stables sont des différences de cadrage
 Source à gauche de la ligne · cible à droite
@@ -1025,3 +1025,28 @@ Aperçu & Montage : lecture de l’audio (1 sur 4)…
 Aperçu & Montage : décodage des images (2 sur 4)…
 Aperçu & Montage : correspondance des images (3 sur 4)…
 Aperçu & Montage : ouverture de l’éditeur (4 sur 4)…
+Fin de l’audio source
+L’audio source se termine {0} s avant ce clip. Le reste est silencieux, sauf si vous y utilisez l’audio cible.
+Format de l’audio synchronisé
+Guide ↗
+Ouvrir le guide AutoSync dans le navigateur
+Vous découvrez AutoSync ? Le guide montre votre première synchronisation étape par étape.
+Ouvrir le guide
+Mises à jour
+AutoSync demande à GitHub la dernière version. Rien sur vous ni sur vos fichiers n’est envoyé.
+Rechercher des mises à jour
+Rechercher des mises à jour au démarrage d’AutoSync
+Impossible de rechercher des mises à jour : {0}
+{0} est disponible. Vous avez {1}.
+Vous avez la dernière version ({0}).
+AutoSync {0} est disponible
+Vous avez {0}. Le téléchargement fait {1} Mo.
+AutoSync se ferme, une petite fenêtre installe la mise à jour, puis AutoSync se rouvre. Vos réglages et vos fichiers sont conservés.
+Cette copie ne peut pas se mettre à jour. Téléchargez la nouvelle version depuis GitHub.
+Nouveautés
+Plus tard
+Mettre à jour
+Démarrage du programme de mise à jour…
+Terminez ou arrêtez d’abord la tâche en cours. La mise à jour ferme AutoSync.
+AutoSync ne peut pas écrire dans son propre dossier. Déplacez-le dans un dossier comme Documents, puis réessayez.
+Vérification…

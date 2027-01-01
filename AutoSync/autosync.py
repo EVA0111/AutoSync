@@ -346,6 +346,13 @@ def write_pcm16(src,dest,chunk=1<<22):
             y[inexact]=np.rint(x[inexact]+noise)
             np.clip(y,-32768,32767).astype('<i2').tofile(g)
 
+def extended_path(path,system=os.name):
+    """Windows refuses paths over 259 characters unless they carry this prefix.
+    Applied early enough to leave room for the files written inside the folder."""
+    path=str(path)
+    if system!='nt' or len(path)<150 or path.startswith('\\\\?\\'):return path
+    return '\\\\?\\UNC\\'+path[2:] if path.startswith('\\\\') else '\\\\?\\'+path
+
 def source_bit_depth(stream):
     """16 for an audio stream that decodes to 16 bits or fewer, otherwise 24.
 
@@ -443,7 +450,14 @@ def render(plan,out,reference_fallback,allow_uncertain_cuts=False,bit_depth='aut
             if dur<=0:raise RuntimeError('Invalid segment duration.')
             n=samples[i];hl=half[i];hr=half[i+1] if i+1<len(segs) else 0;N=hl+n+hr
             path,track,ss,sp=where(s)
-            if s['kind']=='media' and track is None:
+            # A clip placed by hand in Preview & Edit may outlast the source audio
+            # (a dub that stops before the credits do): it is silent from there on.
+            # Automatic plans still refuse, because there it means a wrong match.
+            short_by=0.
+            if s['kind']=='audio' and plan.get('editor_revision'):
+                short_by=max(0.,ss+dur*sp-pcm.length(path,track))
+                if short_by>.001:say(f'Source audio ends {min(dur,short_by/sp):.2f}s before the clip at {start:.2f}s does; the rest is silent.')
+            if s['kind']=='media' and track is None or short_by>=dur*sp-.001:
                 fixed=np.zeros((N,ch),np.float32)
             else:
                 # A target whose audio starts a little after its picture (stream start
@@ -468,7 +482,9 @@ def render(plan,out,reference_fallback,allow_uncertain_cuts=False,bit_depth='aut
                 if s['kind']!='audio':
                     have=pcm.length(path,track)-ss
                     if 0<have<dur and dur-have<=5.:tail=round((dur-have)*48000);dur=have
-                pcm.cut(path,track,ss-pre,dur*sp+pre+post,raw)
+                pcm.cut(path,track,ss-pre,dur*sp+pre+post-short_by,raw)
+                if short_by:
+                    with raw.open('ab') as f:f.write(bytes(round(short_by*48000)*ch*4))
                 if tail:
                     with raw.open('ab') as f:f.write(bytes(tail*ch*4))
                     dur+=tail/48000
@@ -553,6 +569,22 @@ def render(plan,out,reference_fallback,allow_uncertain_cuts=False,bit_depth='aut
         if abs(actual-plan['duration'])>.002:raise RuntimeError('Export duration mismatch.')
         shutil.move(temp,output)
     return output
+
+def deliver(audio,audio_format):
+    """Replace the synced FLAC with an identical WAV when one was asked for.
+
+    Done last, because checks and video exports read the FLAC."""
+    audio=Path(audio)
+    if audio_format!='wav' or audio.suffix=='.wav':return audio
+    dest=audio.with_suffix('.wav');partial=audio.with_name('synced.partial.wav')
+    bits=source_bit_depth(audio_streams(audio)[0])
+    try:
+        # RF64 takes over past WAV's 4 GB limit (long 5.1 tracks).
+        vc.run([vc.binary('ffmpeg'),'-v','error','-nostdin','-y','-i',str(audio),'-c:a',f'pcm_s{bits}le','-rf64','auto',str(partial)])
+        vc.finish_partial(partial,dest)
+    finally:vc.discard_partial(partial)
+    audio.unlink()
+    return dest
 
 def should_verify_export(method, reference_features, plan):
     """Audio-evidence plans get a sampled output check against the target reference."""
@@ -923,17 +955,18 @@ def _run_job(job,args):
         if plan.get('censorship') and args.restored_subtitles:restored_subtitle_file(args.restored_subtitles,rendered,out)
         if rendered.get('video_edits'):
             from video_edits import export_video
-            video=export_video(rendered,output,out,args.video_codec,args.video_preset);say(f'Saved {video}. Use the synced FLAC with this edited video.')
+            video=export_video(rendered,output,out,args.video_codec,args.video_preset);say(f'Saved {video}. Use the synced audio with this edited video.')
         elif args.main_only:
             from main_episode import export_video
-            video=export_video(plan,output,out,args.video_codec,args.video_preset);say(f'Saved {video}. Synced FLAC matches this trimmed video, not the original target.')
+            video=export_video(plan,output,out,args.video_codec,args.video_preset);say(f'Saved {video}. Synced audio matches this trimmed video, not the original target.')
         elif 'target' in input_meta:
             from input_trims import export_target
-            video=export_target(plan,output,out,args.video_codec,args.video_preset);say(f'Saved {video}. Synced FLAC fits this trimmed target.')
+            video=export_target(plan,output,out,args.video_codec,args.video_preset);say(f'Saved {video}. Synced audio fits this trimmed target.')
         elif args.keep_target_op_ed:
             from main_episode import export_full_video
             video=export_full_video(plan,output,out);say(f'Saved {video}. Complete target video with target opening/ending and synced source main audio.')
-        else:say(f'Saved {output}. '+mux_advice(target))
+        else:output=deliver(output,args.audio_format);say(f'Saved {output}. '+mux_advice(target))
+        deliver(output,args.audio_format)
     return out
 
 def mux_advice(target):
@@ -1003,6 +1036,7 @@ def main():
     p.add_argument('--scene-threshold',type=float,default=.15)
     p.add_argument('--audio-only',action='store_true');p.add_argument('--analyze-only',action='store_true')
     p.add_argument('--bit-depth',type=lambda x:x if x=='auto' else int(x),choices=('auto',16,24),default='auto',help='Bit depth of the synced FLAC. auto (default) writes 16-bit when the source audio is 16-bit and 24-bit otherwise; at 16, samples that need rounding are dithered')
+    p.add_argument('--audio-format',choices=('flac','wav'),default='flac',help='Format of the synced audio file. Both are lossless; WAV is larger. Exported videos always carry FLAC')
     p.add_argument('--timing',choices=['picture','audio'],default='picture',help='picture: map target pictures to source pictures (default when both videos are given); audio: legacy cross-soundtrack anchors')
     p.add_argument('--remove-unmatched-video',action='store_true',help='Remove target sections with no source audio and export edited video + FLAC')
     p.add_argument('--censored-dub',choices=('restore','cut','recreate'),help='Source is a censored or re-edited dub: report every scene it removed and either restore it with the original audio or cut it from the video (per scene in Preview & Edit); recreate also cuts them and rebuilds the dub freezes and repeats from the target pictures, so all dub audio is kept')
@@ -1020,7 +1054,7 @@ def main():
     if (args.main_start is not None or args.main_end is not None) and not (args.main_only or args.keep_target_op_ed):p.error('--main-start/--main-end require --main-only or --keep-target-op-ed')
     vc.binary('ffmpeg');vc.binary('ffprobe')
     if args.render_plan:
-        path=Path(args.render_plan).resolve();plan=json.loads(path.read_text())
+        path=Path(extended_path(Path(args.render_plan).resolve()));plan=json.loads(path.read_text(encoding='utf-8'))
         if args.remove_unmatched_video:
             from video_edits import remove_missing
             plan=remove_missing(plan)
@@ -1040,6 +1074,7 @@ def main():
         elif plan.get('keep_target_op_ed'):
             from main_episode import export_full_video
             export_full_video(plan,audio,path.parent)
+        deliver(audio,args.audio_format)
         return
     jobs=[]
     if args.batch:

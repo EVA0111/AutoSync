@@ -1,5 +1,7 @@
 const {contextBridge,ipcRenderer,webUtils}=require('electron');
 contextBridge.exposeInMainWorld('autosync',{
+ updateCheck:()=>ipcRenderer.invoke('update-check'),updateRun:()=>ipcRenderer.invoke('update-run'),openRelease:()=>ipcRenderer.invoke('open-release'),
+ openGuide:()=>ipcRenderer.invoke('open-guide'),
  openGitHub:()=>ipcRenderer.invoke('open-github-profile'),
  defaultReportsPath:()=>ipcRenderer.invoke('default-reports-path'),
  openAlignmentEditor:request=>ipcRenderer.invoke('alignment-editor-open',request),

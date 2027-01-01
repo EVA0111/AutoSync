@@ -1060,6 +1060,11 @@ function buildIssues(){
   if(plan.censorship&&items.some(x=>x.kind==='censor'&&Math.abs(x.t-t)<.06))continue;
   items.push({t,kind:flagged?'flag':insert?'insert':'join',label:flagged?'Needs review':insert?'Target footage':'Join',reason:r.reason||'',confidence:r.confidence||''});
  }
+ segments.forEach((s,i)=>{
+  const over=s.kind==='audio'&&waves.source?s.source_start+(s.target_end-s.target_start)*s.speed-waves.source.duration:0;
+  if(over>.1)items.unshift({t:s.target_start,segment:i,kind:'flag',label:'Source audio ends',
+   reason:'The source audio ends '+Math.min(s.target_end-s.target_start,over/s.speed).toFixed(1)+' s before this clip does. The rest is silent unless you use target audio there.',confidence:''});
+ });
  for(const s of segments.slice(1)){
   if(items.some(x=>Math.abs(x.t-s.target_start)<.06))continue;
   items.push({t:s.target_start,kind:'join',label:'Clip boundary',reason:'Edited or computed join between clips.',confidence:''});
@@ -1289,7 +1294,7 @@ $('export').onclick=async()=>{
 $('open-folder').onclick=()=>window.alignment.openFolder().catch(e=>report(e.message,true));
 window.alignment.onEvent(({kind,payload})=>{
  if(kind==='export-log'){$('export-log').textContent+=payload;$('export-log').scrollTop=$('export-log').scrollHeight;}
- if(kind==='export-done'){if(payload.code===0){saved=false;setButtons();}report(payload.code===0?'Export finished: '+payload.folder+'. Save again to create another export.':'Export failed. See the export log.',payload.code!==0);}
+ if(kind==='export-done'){if(payload.code===0){saved=false;setButtons();}report(payload.code===0?'Export finished: '+payload.folder+'. Save again to create another export.':'Export failed. See the export log. To use another folder, click Save As… again.',payload.code!==0);}
 });
 
 // ---------- layout: views, panels, splitter ----------
@@ -1698,7 +1703,7 @@ document.addEventListener('DOMContentLoaded',()=>{if(globalThis.I18N)$('help').b
   report('Loading waveforms… You can start reviewing now.');
   // Draw each track as soon as it arrives: the source decode is usually much faster.
   await Promise.allSettled(['source','target'].map(track=>window.alignment.waveform(track).then(w=>{waves[track]=w;},err=>{report(track+' waveform unavailable: '+err.message,true);}).finally(()=>{waveLoading[track]=false;draw();})));
-  scheduleFineWaveforms();
+  scheduleFineWaveforms();buildIssues();   // the source's length is known now
   const flags=issueItems.filter(x=>x.kind==='flag').length;
   report(flags?flags+' point'+(flags>1?'s':'')+' flagged for review. Press L for the next one, P to play across it, ? for all shortcuts.':'Ready. J / L step through the joins, P plays across one, ? shows all shortcuts.');
   window.addEventListener('beforeunload',()=>{pause();AC.close().catch(()=>{});});

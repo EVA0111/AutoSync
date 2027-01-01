@@ -11,6 +11,9 @@ Open **Settings → Engine** and click **Check / set up engine**.
 **Episodes are paired wrongly.**
 Click **Match episode numbers**, or fix the order under **Reorder rows**.
 
+**An update doesn't install.**
+The old version is put back, so you can keep working. Make sure AutoSync is in a folder you can write to, such as Documents, and that no other AutoSync window is open. You can always [download the new version](https://github.com/EVA0111/AutoSync/releases/latest) yourself.
+
 **The disk fills up.**
 Choose a drive with more space in **Settings → Folders → Temporary work folder**.
 
@@ -45,7 +48,16 @@ A join would play some audio twice, so AutoSync stopped. Open the pair in Previe
 **"Source-only cut positions are unresolved"**
 AutoSync knows something was cut but not exactly where. Find the point in Preview & Edit and place the join by ear.
 
+**"Decoded audio ends too early … no padding was added"**
+Older versions stop an export with this message when a clip runs past the end of the source audio, for example because the dub stops before the credits do. Select that clip, move the playhead to where the source stops and click **Trim end**, so the target's own audio plays from there. The [latest version](https://github.com/EVA0111/AutoSync/releases/latest) exports the clip and leaves the rest silent.
+
+**An export from Preview & Edit fails when the folder or file names have accents.**
+Download the [latest version](https://github.com/EVA0111/AutoSync/releases/latest). If you have v1.4.4 from 1 January 2027, download it again, because the first build had this problem.
+
 ## In Preview & Edit
+
+**The target's audio is quieter than the dub.**
+Select that clip, raise its **Gain** and click **Apply volume**. This is common when the target is 5.1 and the dub is stereo.
 
 **The video doesn't play at first.**
 Some formats can't be played directly. AutoSync makes a preview copy in the background, so give it a moment.

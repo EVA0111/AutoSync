@@ -29,9 +29,25 @@ In a test with synthetic audio, files were about 41% smaller when the speed had 
 
 The setting also applies to exports from Preview & Edit.
 
+## WAV instead of FLAC
+
+FLAC is lossless, so it holds exactly the same audio as WAV in a smaller file. If another program has trouble with FLAC, turn on **Enable advanced audio settings**, open **Advanced settings** in the **Audio** tab and set **Synced audio format** to **WAV**. Videos that AutoSync exports still use FLAC.
+
+There's no option to re-encode to Dolby or DTS, because that would lose quality.
+
 ## Setting the episode boundaries yourself
 
 If **Main episode only** or **Keep opening & ending** finds the wrong start or end, enter **Main start** and **Main end** under **Advanced settings**. Both are in seconds of the target video.
+
+## Updates
+
+AutoSync checks GitHub for a new version when it starts, and asks before it installs anything. To check yourself, click **Check for updates** under **Updates**. To stop the automatic check, turn off **Check for updates when AutoSync starts**.
+
+When you click **Update now**, AutoSync closes. A small window downloads the new version, checks that the file is the published one, installs it and opens AutoSync again. Your settings, reports and optional AI packages stay. If something goes wrong, the old version is put back.
+
+The app folder keeps its original name, so it may still show an older version number. The version at the top of the window is the correct one.
+
+Your version doesn't have **Updates** in Settings? [Download the latest one](https://github.com/EVA0111/AutoSync/releases/latest) once by hand.
 
 ## Folders
 
@@ -52,6 +68,7 @@ python autosync.py --source dvd.mkv --target bluray.mkv --audio dvd.mkv --refere
 | `--keep-target-op-ed` | Keep the target's opening and ending |
 | `--audio-stream 1` | Use the second source audio track (numbering starts at 0) |
 | `--bit-depth 16` | Write a 16-bit FLAC. Also `24`, or `auto` (default) to match the source. |
+| `--audio-format wav` | Write a WAV instead of a FLAC |
 | `--censored-dub restore` | Restore removed scenes. Also `cut` and `recreate`. |
 | `--analyze-only` | Write the plan and report without exporting |
 | `--render-plan result/plan.json` | Export an existing plan |

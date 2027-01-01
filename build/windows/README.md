@@ -8,7 +8,7 @@ You need Windows 10 or 11 (64-bit) and an internet connection.
 2. Double-click `build\windows\build-portable.cmd`.
 3. Find the ZIP in `dist`. Extract it and open `AutoSync.exe`.
 
-The script needs Node.js 22 or newer and Python 3.12. If one is missing, it installs it with winget, or tells you what to install. It then runs all the tests and bundles Electron, Python, NumPy, SciPy and FFmpeg, so the finished app needs nothing else.
+The script needs Node.js 22 or newer and Python 3.12. If one is missing, it installs it with winget, or tells you what to install. It then runs all the tests and bundles Electron, Python, NumPy, SciPy and FFmpeg, so the finished app needs nothing else. It also compiles `AutoSync updater.exe` from `updater.cs`, which installs updates, and tests it.
 
 It never replaces an earlier build. Move the old one first, or choose another folder:
 

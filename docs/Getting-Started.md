@@ -9,7 +9,7 @@ You need a 64-bit Windows 10 or 11 computer, two releases of the same video, and
 3. Right-click it, choose **Extract All…**, and pick a folder you can write to, such as Documents.
 4. Open the extracted folder and double-click **AutoSync.exe**.
 
-Python and FFmpeg are included.
+Python and FFmpeg are included, and AutoSync tells you when there's [a new version](Settings.md#updates).
 
 ## 2. Add your videos
 
@@ -47,7 +47,7 @@ When it finishes, the **Jobs** tab shows each result as **Finished**, **Needs re
 
 | File | What it is |
 | --- | --- |
-| `….synced.flac` | The synced audio |
+| `….synced.flac` | The synced audio (`….synced.wav` if you [chose WAV](Settings.md#wav-instead-of-flac)) |
 | `….synced.mkv` | The full target video with your audio (**Keep opening & ending**) |
 | `….main.mkv` | The episode without opening and ending (**Main episode only**) |
 | `….edited.mkv` | The video with scenes cut, if you chose to cut any |

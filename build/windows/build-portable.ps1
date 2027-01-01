@@ -166,7 +166,19 @@ try {
   Copy-Item -LiteralPath $ffmpeg.FullName -Destination (Join-Path $engine 'ffmpeg.exe')
   Copy-Item -LiteralPath $ffprobe.FullName -Destination (Join-Path $engine 'ffprobe.exe')
 
-  Write-Host '[6/7] Checking bundled runtime...'
+  # The window that installs updates, built with the C# compiler that comes with Windows.
+  $updater = Join-Path $bundle 'AutoSync updater.exe'
+  & (Join-Path $env:SystemRoot 'Microsoft.NET\Framework64\v4.0.30319\csc.exe') -nologo -target:winexe -optimize -codepage:65001 `
+    -r:System.Windows.Forms.dll -r:System.Drawing.dll -r:System.IO.Compression.dll -r:System.IO.Compression.FileSystem.dll `
+    "-out:$updater" (Join-Path $PSScriptRoot 'updater.cs')
+  if ($LASTEXITCODE -ne 0) { throw 'The updater did not compile.' }
+
+  Write-Host '[6/7] Checking bundled runtime and updater...'
+  if (-not $SkipTests) {
+    $env:AUTOSYNC_UPDATER = $updater
+    & node --test (Join-Path $PSScriptRoot 'updater.test.cjs')
+    if ($LASTEXITCODE -ne 0) { throw 'Updater tests failed; build stopped.' }
+  }
   & (Join-Path $python 'python.exe') -c 'import numpy, scipy, main_episode, video_edits, output_jobs'
   if ($LASTEXITCODE -ne 0) { throw 'Embedded Python import check failed.' }
   & (Join-Path $python 'python.exe') (Join-Path $engine 'autosync.py') --help | Out-Null

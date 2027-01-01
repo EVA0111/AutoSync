@@ -340,7 +340,7 @@ Registro de exportación ▾
 Guarde los cambios antes de exportar.
 Exportando…\n
 Exportando el audio corregido y las ediciones de vídeo necesarias…
-La exportación falló. Vea el registro de exportación.
+Error al exportar. Consulta el registro de exportación. Para usar otra carpeta, haz clic de nuevo en Guardar como…
 Origen al 50 % sobre el destino
 Las imágenes coincidentes se oscurecen. Bordes que saltan con el movimiento indican tiempos incorrectos; contornos estables son diferencias de encuadre
 Origen a la izquierda de la línea · destino a la derecha
@@ -1025,3 +1025,28 @@ Vista previa y edición: leyendo el audio (1 de 4)…
 Vista previa y edición: decodificando las imágenes (2 de 4)…
 Vista previa y edición: emparejando las imágenes (3 de 4)…
 Vista previa y edición: abriendo el editor (4 de 4)…
+El audio de origen termina
+El audio de origen termina {0} s antes que este clip. El resto queda en silencio, salvo que uses ahí el audio de destino.
+Formato del audio sincronizado
+Guía ↗
+Abrir la guía de AutoSync en el navegador
+¿Es tu primera vez con AutoSync? La guía muestra paso a paso tu primera sincronización.
+Abrir la guía
+Actualizaciones
+AutoSync consulta en GitHub la última versión. No se envía nada sobre ti ni tus archivos.
+Buscar actualizaciones
+Buscar actualizaciones al iniciar AutoSync
+No se pudieron buscar actualizaciones: {0}
+{0} está disponible. Tienes {1}.
+Tienes la última versión ({0}).
+AutoSync {0} está disponible
+Tienes {0}. La descarga es de {1} MB.
+AutoSync se cierra, una ventana pequeña instala la actualización y AutoSync vuelve a abrirse. Tus ajustes y archivos se conservan.
+Esta copia no puede actualizarse sola. Descarga la nueva versión desde GitHub.
+Novedades
+Más tarde
+Actualizar ahora
+Iniciando el actualizador…
+Termina o detén primero el trabajo en curso. Al actualizar se cierra AutoSync.
+AutoSync no puede escribir en su propia carpeta. Muévelo a una carpeta como Documentos e inténtalo de nuevo.
+Comprobando…

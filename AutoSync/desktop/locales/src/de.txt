@@ -340,7 +340,7 @@ Exportprotokoll ▾
 Änderungen vor dem Export speichern.
 Wird exportiert…\n
 Korrigierter Ton und nötige Videobearbeitungen werden exportiert…
-Export fehlgeschlagen. Siehe Exportprotokoll.
+Export fehlgeschlagen. Siehe Exportprotokoll. Für einen anderen Ordner erneut auf „Speichern unter…“ klicken.
 Quelle zu 50 % über dem Ziel
 Übereinstimmende Bilder werden dunkel. Kanten, die mit der Bewegung springen, bedeuten falsches Timing; ruhige Umrisse sind Unterschiede im Bildausschnitt
 Quelle links der Linie · Ziel rechts
@@ -1025,3 +1025,28 @@ Vorschau & Bearbeiten: Audio wird gelesen (1 von 4)…
 Vorschau & Bearbeiten: Bilder werden dekodiert (2 von 4)…
 Vorschau & Bearbeiten: Bilder werden abgeglichen (3 von 4)…
 Vorschau & Bearbeiten: Editor wird geöffnet (4 von 4)…
+Quellton endet
+Der Quellton endet {0} s vor diesem Clip. Der Rest bleibt stumm, sofern dort nicht der Ziel-Ton verwendet wird.
+Format des synchronisierten Tons
+Anleitung ↗
+AutoSync-Anleitung im Browser öffnen
+Neu bei AutoSync? Die Anleitung zeigt Schritt für Schritt die erste Synchronisierung.
+Anleitung öffnen
+Updates
+AutoSync fragt GitHub nach der neuesten Version. Es werden keine Daten über dich oder deine Dateien gesendet.
+Nach Updates suchen
+Beim Start von AutoSync nach Updates suchen
+Suche nach Updates fehlgeschlagen: {0}
+{0} ist verfügbar. Installiert ist {1}.
+Die neueste Version ist installiert ({0}).
+AutoSync {0} ist verfügbar
+Installiert ist {0}. Der Download ist {1} MB groß.
+AutoSync wird geschlossen, ein kleines Fenster installiert das Update, und AutoSync öffnet sich wieder. Einstellungen und Dateien bleiben erhalten.
+Diese Kopie kann sich nicht selbst aktualisieren. Lade die neue Version von GitHub herunter.
+Neuerungen
+Später
+Jetzt aktualisieren
+Updater wird gestartet…
+Beende oder stoppe zuerst den laufenden Auftrag. Beim Aktualisieren wird AutoSync geschlossen.
+AutoSync kann nicht in den eigenen Ordner schreiben. Verschiebe es z. B. nach Dokumente und versuche es erneut.
+Wird geprüft…
