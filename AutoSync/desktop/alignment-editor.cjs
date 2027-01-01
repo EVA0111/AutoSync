@@ -22,7 +22,7 @@ function tempo(rate){
  out.push('atempo='+r.toFixed(6));return out.join(',');
 }
 function createAlignmentEditor(root,python){
- let editor=null,project=null,exportChild=null,prepareChild=null,lastPrepared=null,exportBitDepth='24';
+ let editor=null,project=null,exportChild=null,prepareChild=null,lastPrepared=null,exportBitDepth='auto';
  let proxyChildren=new Set();
  const html=path.join(__dirname,'alignment-editor.html');
  const page=pathToFileURL(html).href;
@@ -89,7 +89,7 @@ function createAlignmentEditor(root,python){
  function send(kind,payload){
   if(editor&&!editor.isDestroyed())editor.webContents.send('alignment-event',{kind,payload});
  }
- function setBitDepth(value){exportBitDepth=String(value)==='16'?'16':'24';}
+ function setBitDepth(value){exportBitDepth=['16','24'].includes(String(value))?String(value):'auto';}
  async function open(parent,knownPlan=null){
   if(editor&&!editor.isDestroyed()){editor.focus();return true;}
   let file=knownPlan;

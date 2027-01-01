@@ -80,7 +80,7 @@ Vérifier / installer le moteur
 Installer l’IA sous-titres
 Installer les modèles AI Sync
 Vérifiez les passages signalés et les raccords avant d’utiliser le résultat. Les scores de correspondance ne garantissent pas la synchro labiale.
-AutoSync v1.4.3 · Aperçu & Montage
+AutoSync v1.4.4 · Aperçu & Montage
 Ouverture d’un plan d’alignement…
 — à vérifier
 Aucune modification
@@ -543,6 +543,7 @@ Aller au début
 Aller à l’instant
 Préréglage H.264
 Profondeur de bits de l’audio synchronisé
+Auto (comme la source)
 J’ai vérifié les paires de sous-titres et le choix des pistes.
 Inclure les tâches audio
 Inclure les tâches de sous-titres

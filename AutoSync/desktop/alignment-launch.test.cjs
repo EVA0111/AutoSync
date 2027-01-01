@@ -102,8 +102,8 @@ test('Preview & Edit auto-analyzes selected source/target and saves edits in an 
   const saveResult=await save(event,[{kind:'audio',target_start:0,target_end:2,source_start:.12,speed:1}]);
   assert.equal(saveResult,path.join(temp,'My Corrected Audio','plan.json'));
   assert.equal(JSON.parse(fs.readFileSync(saveResult,'utf8')).segments[0].source_start,.12);
-  // Export uses the bit depth last chosen in the main window (24 unless 16 was picked).
-  for(const [chosen,expected] of [[undefined,'24'],['16','16']]){
+  // Export uses the bit depth last chosen in the main window (matching the source unless 16 or 24 was picked).
+  for(const [chosen,expected] of [[undefined,'auto'],['16','16'],['24','24']]){
    instance.setBitDepth(chosen);await editorHandlers.get('align-export')(event);
    const args=exportArgs.at(-1);assert.equal(args[args.indexOf('--bit-depth')+1],expected);
   }

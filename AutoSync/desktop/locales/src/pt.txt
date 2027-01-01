@@ -80,7 +80,7 @@ Verificar / configurar o mecanismo
 Instalar IA de legendas
 Instalar modelos do AI Sync
 Revise os trechos sinalizados e as junções antes de usar o resultado. As pontuações de correspondência não garantem sincronia labial.
-AutoSync v1.4.3 · Visualizar e editar
+AutoSync v1.4.4 · Visualizar e editar
 Abrindo um plano de alinhamento…
 — para revisar
 Sem alterações
@@ -543,6 +543,7 @@ Ir para o início
 Ir para o instante
 Predefinição H.264
 Profundidade de bits do áudio sincronizado
+Automático (igual à origem)
 Conferi os pares de legendas e a escolha de faixas.
 Incluir tarefas de áudio
 Incluir tarefas de legenda

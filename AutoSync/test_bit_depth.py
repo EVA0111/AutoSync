@@ -1,4 +1,4 @@
-"""Synced FLAC bit depth: 24 by default, 16 on request (autosync.render, CLI, desktop)."""
+"""Synced FLAC bit depth: matches the source by default, 16 or 24 on request (autosync.render, CLI, desktop)."""
 import json
 import subprocess
 import sys
@@ -42,12 +42,31 @@ class RenderBitDepth(unittest.TestCase):
         out = Path(tempfile.mkdtemp(dir=self.dir))
         return autosync.render(plan, out, False, **kw)
 
-    def test_default_stays_24_bit(self):
-        s = stream(self.render(self.plan()))
+    def encode(self, name, *codec):
+        subprocess.run([vc.binary('ffmpeg'), '-v', 'error', '-y', '-i', str(self.dir / 's16.wav'), *codec,
+                        str(self.dir / name)], check=True)
+        return name
+
+    def test_default_matches_the_source(self):
+        for name, want in [('s16.wav', 's16'), (self.encode('s16.flac', '-c:a', 'flac'), 's16'),
+                           (self.encode('s24.flac', '-c:a', 'flac', '-sample_fmt', 's32'), 's32'),
+                           (self.encode('lossy.m4a', '-c:a', 'aac'), 's32')]:
+            with self.subTest(name):
+                self.assertEqual(stream(self.render(self.plan(name)))['sample_fmt'], want)
+
+    def test_default_follows_the_chosen_track(self):
+        name = 'two.mka'
+        subprocess.run([vc.binary('ffmpeg'), '-v', 'error', '-i', str(self.dir / 's16.wav'), '-map', '0:a', '-map', '0:a',
+                        '-c:a:0', 'pcm_s24le', '-c:a:1', 'pcm_s16le', str(self.dir / name)], check=True)
+        for track, want in [(0, 's32'), (1, 's16')]:
+            self.assertEqual(stream(self.render({**self.plan(name), 'audio_stream': track}))['sample_fmt'], want)
+
+    def test_24_bit_on_request(self):
+        s = stream(self.render(self.plan(), bit_depth=24))
         self.assertEqual((s['sample_fmt'], int(s['bits_per_raw_sample'])), ('s32', 24))
 
     def test_16_bit_source_is_bit_identical_and_smaller(self):
-        big, small = self.render(self.plan()), self.render(self.plan(), bit_depth=16)
+        big, small = self.render(self.plan(), bit_depth=24), self.render(self.plan(), bit_depth=16)
         self.assertEqual(stream(small)['sample_fmt'], 's16')
         np.testing.assert_array_equal(decode(small, 's16le', np.int16), self.pcm)
         self.assertLessEqual(small.stat().st_size, big.stat().st_size)
@@ -62,7 +81,7 @@ class RenderBitDepth(unittest.TestCase):
 
     def test_faded_samples_stay_within_dither_range(self):
         plan = self.plan(fade_in_ms=500)
-        a = decode(self.render(plan), 'f32le', np.float32) * 32768
+        a = decode(self.render(plan, bit_depth=24), 'f32le', np.float32) * 32768
         b = decode(self.render(plan, bit_depth=16), 's16le', np.int16)
         self.assertLessEqual(np.abs(a - b).max(), 1.51)
         np.testing.assert_array_equal(b[SR:], self.pcm[SR:])
@@ -89,7 +108,7 @@ class RenderBitDepth(unittest.TestCase):
         file = str(self.dir / 's16.wav')
         v = dict(source=file, target=file, audio='', reference='', out=str(self.dir / 'new'), mode=list(MODES)[0],
                  main_start='', main_end='', audio_only=False, video_codec='h264', video_preset='veryfast')
-        for given, want in [({}, '24'), ({'bit_depth': '16'}, '16')]:
+        for given, want in [({}, 'auto'), ({'bit_depth': '16'}, '16'), ({'bit_depth': '24'}, '24')]:
             cmd, _ = build_command({**v, **given}, 'Single episode')
             self.assertEqual(cmd[cmd.index('--bit-depth') + 1], want)
         with self.assertRaises(ValueError): build_command({**v, 'bit_depth': '20'}, 'Single episode')

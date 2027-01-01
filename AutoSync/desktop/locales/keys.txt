@@ -80,7 +80,7 @@ Check / set up engine
 Install subtitle AI
 Install AI Sync models
 Check flagged sections and joins before using the result. Matching scores are not a guarantee of lip-sync.
-AutoSync v1.4.3 · Preview & Edit
+AutoSync v1.4.4 · Preview & Edit
 Opening an alignment plan…
 — to review
 No changes
@@ -543,6 +543,7 @@ Go to start
 Go to timestamp
 H.264 preset
 Synced audio bit depth
+Auto (same as source)
 I checked the subtitle pairs and track choices.
 Include audio jobs
 Include subtitle jobs

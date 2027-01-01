@@ -80,7 +80,7 @@ Comprobar / configurar el motor
 Instalar IA de subtítulos
 Instalar modelos de AI Sync
 Revise las partes marcadas y las uniones antes de usar el resultado. Las puntuaciones de coincidencia no garantizan la sincronía labial.
-AutoSync v1.4.3 · Vista previa y edición
+AutoSync v1.4.4 · Vista previa y edición
 Abriendo un plan de alineación…
 — por revisar
 Sin cambios
@@ -543,6 +543,7 @@ Ir al inicio
 Ir al instante
 Preajuste H.264
 Profundidad de bits del audio sincronizado
+Automático (igual que el origen)
 He revisado los pares de subtítulos y la elección de pistas.
 Incluir tareas de audio
 Incluir tareas de subtítulos

@@ -17,7 +17,9 @@ When an advanced setting is off, its options go back to their defaults.
 
 ## Smaller files with 16-bit audio
 
-The synced FLAC is 24-bit by default. For 16-bit or compressed sources, 16-bit files can be much smaller:
+By default, AutoSync matches the source: a 16-bit source gives a 16-bit FLAC, and anything else gives a 24-bit one. (Version 1.4.3 and earlier always write 24-bit unless you change the setting.)
+
+Compressed sources such as AAC, AC3 and DTS count as "anything else". For those, choosing 16-bit yourself can make the file much smaller:
 
 1. Turn on **Enable advanced audio settings**.
 2. In the **Audio** tab, open **Advanced settings**.
@@ -49,7 +51,7 @@ python autosync.py --source dvd.mkv --target bluray.mkv --audio dvd.mkv --refere
 | `--main-only` | Main episode only |
 | `--keep-target-op-ed` | Keep the target's opening and ending |
 | `--audio-stream 1` | Use the second source audio track (numbering starts at 0) |
-| `--bit-depth 16` | Write a 16-bit FLAC |
+| `--bit-depth 16` | Write a 16-bit FLAC. Also `24`, or `auto` (default) to match the source. |
 | `--censored-dub restore` | Restore removed scenes. Also `cut` and `recreate`. |
 | `--analyze-only` | Write the plan and report without exporting |
 | `--render-plan result/plan.json` | Export an existing plan |

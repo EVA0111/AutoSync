@@ -80,7 +80,7 @@ Engine prüfen / einrichten
 Untertitel-KI installieren
 AI-Sync-Modelle installieren
 Prüfen Sie markierte Abschnitte und Übergänge, bevor Sie das Ergebnis verwenden. Übereinstimmungswerte garantieren keine Lippensynchronität.
-AutoSync v1.4.3 · Vorschau & Bearbeiten
+AutoSync v1.4.4 · Vorschau & Bearbeiten
 Ausrichtungsplan wird geöffnet…
 — zu prüfen
 Keine Änderungen
@@ -543,6 +543,7 @@ Zum Anfang
 Zu Zeitpunkt
 H.264-Voreinstellung
 Bittiefe des synchronisierten Tons
+Automatisch (wie die Quelle)
 Ich habe Untertitelpaare und Spurwahl geprüft.
 Ton-Aufträge einbeziehen
 Untertitel-Aufträge einbeziehen
