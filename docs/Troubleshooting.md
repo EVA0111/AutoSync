@@ -46,10 +46,10 @@ A join would play some audio twice, so AutoSync stopped. Open the pair in Previe
 AutoSync knows something was cut but not exactly where. Find the point in Preview & Edit and place the join by ear.
 
 **"Decoded audio ends too early … no padding was added"**
-In v1.4.4 and earlier, this stops an export when a clip runs past the end of the source audio, for example because the dub stops before the credits do. Select that clip, move the playhead to where the source stops and click **Trim end**, so the target's own audio plays from there. Later versions export the clip and leave the rest silent.
+Older versions stop an export with this message when a clip runs past the end of the source audio, for example because the dub stops before the credits do. Select that clip, move the playhead to where the source stops and click **Trim end**, so the target's own audio plays from there. The [latest version](https://github.com/EVA0111/AutoSync/releases/latest) exports the clip and leaves the rest silent.
 
 **An export from Preview & Edit fails when the folder or file names have accents.**
-This is fixed after v1.4.4. Until then, save to a folder with plain letters and keep the videos in one too.
+Download the [latest version](https://github.com/EVA0111/AutoSync/releases/latest). If you have v1.4.4 from 1 January 2027, download it again, because the first build had this problem.
 
 ## In Preview & Edit
 
