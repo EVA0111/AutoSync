@@ -164,7 +164,7 @@ pre#log{white-space:pre-wrap;overflow-wrap:anywhere;height:calc(100vh - 380px);m
 .preference-row:hover{border-color:var(--line-2)}
 .settings-group .batch-actions{margin:0}
 .update-row{display:flex;align-items:center;gap:12px;color:var(--muted)}
-.update-dialog{width:min(480px,94vw)}
+.video-preview.update-dialog{width:min(480px,94vw)}
 .update-dialog p{margin:10px 0;color:var(--muted);line-height:1.5}
 .update-dialog #update-notes{margin-right:auto}
 
